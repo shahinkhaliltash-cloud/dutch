@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هلندی بنویس</title>
+<meta name="claude:search" content="An app for Persian speakers to learn Dutch by practising, not just reading. It has grammar lessons with exercises, a de/het article drill, verb conjugation drills in three tenses, pronoun drills, word and sentence writing practice, word-order tiles and dictation with Dutch speech, plus browsable lists of nouns, verbs, pronouns and 1500 everyday sentences, a 24-week study plan with a daily session, and voice and backup settings. Delft-blue tiles with an orange accent, right-to-left layout, progress saved in the browser.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#163583"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هلندی بنویس">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient, encouraging tutor; doing beats reading.
+   IDEA: a box of Delft tiles — each exercise is a tile you turn over.
+   PICTURE: the practice card itself, big, at the top of every drill; a tile-pattern band on home.
+   COLOUR+TYPE: Delft blue field, white tiles, Dutch orange accent. Vazirmatn for Persian, Archivo for Dutch.
+   LAYOUT: one calm column (max 760), bottom tab bar on phones, top bar on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1330);--tile:light-dark(#ffffff,#121f48);--ink:light-dark(#0d1a3d,#eef2ff);--mut:light-dark(#53607f,#a4b0d4);--blue:light-dark(#1f45a8,#6f93ff);--deep:light-dark(#163583,#0f1c45);--line:light-dark(#d9e0f2,#24346a);--soft:light-dark(#eef2fc,#17255a);--or:#f26a00;--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c4262e,#ff7a80);--okbg:light-dark(#e6f6ec,#12352a);--badbg:light-dark(#fdebec,#3d1720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+[lang=nl]{font-family:Archivo,Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .4em}h2{font-size:26px}h3{font-size:19px}h4{font-size:16px;margin-top:1em}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+.logo svg{width:30px;height:30px}
+.tabs{display:flex;gap:4px;margin-inline-start:auto}
+.tabs a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px;opacity:.8}
+.tabs a.on{background:rgba(255,255,255,.16);opacity:1}
+@media(max-width:700px){.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--deep);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));margin:0;border-top:1px solid rgba(255,255,255,.12)}.tabs a{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:4px 8px;gap:2px}.tabs a svg{display:block}}
+.tabs a svg{width:22px;height:22px;display:none}
+@media(max-width:700px){.tabs a svg{display:block}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#fff"/><path d="M15 5l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#1f45a8"/><circle cx="15" cy="15" r="2.4" fill="#f26a00"/></svg><span>هلندی بنویس</span></a>
+<nav class="tabs" id="tabs">
+<a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>خانه</a>
+<a href="#lessons" data-t="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>قواعد</a>
+<a href="#practice" data-t="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>تمرین</a>
+<a href="#words" data-t="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>واژه‌ها</a>
+<a href="#sentences" data-t="sentences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>جملات</a>
+</nav></div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:28px}
+.hero h1{font-size:clamp(28px,6vw,40px);font-weight:800;text-wrap:balance}
+.hero p{margin:.2em 0 1em;opacity:.92;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.stat span{font-size:13px;opacity:.9}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{padding:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--tile);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:block;text-align:start;width:100%;position:relative}
+button.card:hover,a.card:hover{border-color:var(--blue)}
+.card h3{margin-bottom:2px}.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.6}
+.card .ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;color:var(--blue);font-weight:800;font-family:Archivo}
+.card .meta{position:absolute;top:14px;left:14px;font-size:12px;color:var(--mut)}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--or)}
+.note{font-size:13px;color:var(--mut)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:700;font-size:16px}
+.btn.or{background:var(--or)}.btn.gh{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--tile);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<main id="app"><div class="wrap sec"><p>در حال بارگذاری داده‌ها…</p></div></main>
+
+<style>
+.lesson table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+.lesson th{background:var(--soft);font-weight:700}
+.lesson b[lang=nl]{color:var(--blue);cursor:pointer;font-weight:700}
+.lesson ul{padding-inline-start:20px}.lesson li{margin:4px 0}
+.tip{background:var(--soft);border-inline-start:4px solid var(--or);padding:10px 14px;border-radius:8px}
+.back{background:none;border:0;color:var(--blue);padding:8px 0;font-weight:700;min-height:44px}
+/* practice card */
+.pcard{background:var(--tile);border:2px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 6px 0 var(--line)}
+.ptop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px;gap:8px}
+.prog{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.q{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.4;margin:6px 0 4px;text-wrap:balance}
+.qs{color:var(--mut);font-size:15px;margin-bottom:12px}
+.ans{width:100%;font:500 20px/1.4 Archivo,Arial,sans-serif;direction:ltr;text-align:left;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px}
+.ans:focus{border-color:var(--blue);outline:none}
+.keys{display:flex;gap:6px;margin:8px 0;direction:ltr;flex-wrap:wrap}.keys button{border:1px solid var(--line);background:var(--soft);border-radius:8px;min-width:40px;min-height:40px;font-family:Archivo}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb .cor{color:var(--ink);font-size:18px;margin-top:4px}
+.fb .rule{color:var(--ink);margin-top:6px;font-size:14px}
+.w-bad{background:var(--badbg);color:var(--bad);border-radius:4px;padding:0 3px;text-decoration:line-through}
+.w-miss{background:var(--okbg);color:var(--ok);border-radius:4px;padding:0 3px;font-weight:700}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.big2 button{min-height:72px;font:800 26px Archivo,Arial;border-radius:16px;border:2px solid var(--line);background:var(--bg)}
+.big2 button.sel-ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.big2 button.sel-bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.tilezone{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin-bottom:10px}
+.tilebank{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+.tw{font:600 17px Archivo,Arial;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);min-height:44px}
+.say{border:0;background:var(--soft);color:var(--blue);border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;vertical-align:middle;flex:none}
+.say svg{width:22px;height:22px}
+.say.lg{width:64px;height:64px}.say.lg svg{width:32px;height:32px}
+.sum{text-align:center;padding:10px 0}.sum .n{font-size:52px;font-weight:800;color:var(--blue);line-height:1}
+/* lists */
+.search{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Vazirmatn;margin:8px 0}
+.list{border-top:1px solid var(--line)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.li .nl{font-weight:700;font-size:17px}.li .fa{color:var(--mut);font-size:14px}
+.li .tx{flex:1}
+.art{display:inline-block;min-width:34px;text-align:center;font:700 13px Archivo;border-radius:6px;padding:1px 6px;margin-inline-end:6px}
+.art.de{background:light-dark(#dfe7fb,#20306a);color:var(--blue)}.art.het{background:light-dark(#ffe7d4,#4a2a10);color:var(--or)}
+.vt{border-collapse:collapse;width:100%;font-size:15px}.vt td,.vt th{padding:6px;border-bottom:1px solid var(--line);text-align:start}
+.more{display:block;margin:14px auto}
+.pt{border-collapse:collapse;width:100%;margin-bottom:18px}.pt td,.pt th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}.pt th{background:var(--soft)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.toggle input{width:20px;height:20px}
+.wk{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);margin-bottom:8px;background:var(--tile);width:100%;text-align:start}
+.wk.now{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}.wk.past{opacity:.6}
+.wk b.n{font:800 18px Archivo;color:var(--blue);min-width:30px}
+.chk{list-style:none;padding:0;margin:8px 0}.chk li{padding:6px 0;border-bottom:1px solid var(--line)}
+select,textarea,input[type=range]{width:100%;font:16px Vazirmatn;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{font:13px/1.4 monospace;direction:ltr;min-height:90px}
+.set{margin:18px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+</style>
+
+<script src="lessons.js"></script><script src="plan.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl=s=>`<span lang="nl">${esc(s)}</span>`;
+const SAY_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+let V=null,S=null,DB={};
+/* ---------- storage ---------- */
+const KEY='nlfa.v1';
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){DB={}}DB.it=DB.it||{};DB.days=DB.days||[];DB.tot=DB.tot||{n:0,ok:0};DB.les=DB.les||{};DB.opt=DB.opt||{art:true}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function mark(id,ok){const r=DB.it[id]||{s:0,w:0,n:0};r.n++;if(ok)r.s++;else{r.s=0;r.w++}r.t=Date.now();DB.it[id]=r;DB.tot.n++;if(ok)DB.tot.ok++;const t=today();if(!DB.days.includes(t)){DB.days.push(t);if(DB.days.length>400)DB.days.shift()}save()}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(DB.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+/* ---------- speech ---------- */
+let voice=null;
+function nlVoices(){try{return speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang))}catch(e){return[]}}
+function pickVoice(){const vs=nlVoices();voice=vs.find(v=>v.voiceURI==(DB.opt||{}).voice)||vs.find(v=>/^nl[-_]NL/i.test(v.lang))||vs[0]||null;if(location.hash=='#settings'&&$('#vsel')&&!$('#vsel').options.length)settings()}
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(voice)u.voice=voice;u.rate=(DB.opt.rate||.9)*(rate||1);speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=(t,cls='')=>`<button class="say ${cls}" data-say="${esc(t)}" aria-label="پخش تلفظ">${SAY_IC}</button>`;
+/* ---------- checking ---------- */
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?¿;:"“”()]/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return m[a.length][b.length]}
+function check(u,answers){const n=norm(u);for(const a of answers)if(norm(a)===n)return 'ok';for(const a of answers){const x=norm(a);if(deacc(x)===deacc(n))return 'near';if(x.length>5&&lev(x,n)<=1)return 'near'}return 'bad'}
+function diff(u,c){const a=norm(u).split(' '),b=norm(c).split(' ');const L=[];for(let i=0;i<=a.length;i++){L[i]=[];for(let j=0;j<=b.length;j++)L[i][j]=0}for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);let i=0,j=0,ua=[],cb=[];while(i<a.length&&j<b.length){if(a[i]==b[j]){ua.push(esc(a[i]));cb.push(esc(b[j]));i++;j++}else if(L[i+1][j]>=L[i][j+1]){ua.push(`<span class="w-bad">${esc(a[i])}</span>`);i++}else{cb.push(`<span class="w-miss">${esc(b[j])}</span>`);j++}}while(i<a.length)ua.push(`<span class="w-bad">${esc(a[i++])}</span>`);while(j<b.length)cb.push(`<span class="w-miss">${esc(b[j++])}</span>`);return{u:ua.join(' '),c:cb.join(' ')}}
+const splitAns=a=>a.split(' / ').map(s=>s.trim());
+/* ---------- verbs ---------- */
+const PERS=[['ik','من'],['jij','تو'],['u','شما (رسمی)'],['hij','او (مرد)'],['zij','او (زن)'],['wij','ما'],['jullie','شما (جمع)'],['zij','آن‌ها']];
+const REFL=['me','je','zich','zich','zich','ons','je','zich'];
+const AUX={h:['heb','hebt','hebt','heeft','heeft','hebben','hebben','hebben'],z:['ben','bent','bent','is','is','zijn','zijn','zijn']};
+function vparts(v){let inf=v.i,zich=false,post='';if(inf.startsWith('zich ')){zich=true;inf=inf.slice(5)}if(inf.includes(' ')){const t=inf.split(' ');if(['houden','laten'].includes(t[0])){inf=t[0];post=t.slice(1).join(' ')}else{inf=t[t.length-1];post=t.slice(0,-1).join(' ')}}const sep=v.s||'';const base=sep&&inf.startsWith(sep)?inf.slice(sep.length):inf;return{zich,post,sep,base}}
+function assemble(v,pi,f){const p=vparts(v),w=[f];if(p.zich)w.push(REFL[pi]);if(p.post)w.push(p.post);if(p.sep)w.push(p.sep);return w.join(' ')}
+function pres(v,pi){let f;if(v.p)f=pi==0?v.p[0]:pi<=2?v.p[1]:pi<=4?v.p[2]:v.p[3];else{const k=v.k,p=vparts(v);f=pi==0?k:pi<=4?(k.endsWith('t')?k:k+'t'):p.base}return assemble(v,pi,f)}
+function past(v,pi){return assemble(v,pi,pi<=4?v.ps:v.pp)}
+function perf(v,pi){if(v.pt=='-')return null;const p=vparts(v),auxs=v.a=='hz'?['h','z']:[v.a];return auxs.map(a=>{const w=[AUX[a][pi]];if(p.zich)w.push(REFL[pi]);if(p.post&&!v.pt.includes(p.post))w.push(p.post);w.push(v.pt);return w.join(' ')})}
+function presAlt(v,pi){const r=[pres(v,pi)];if(pi==2&&v.i=='hebben')r.push('heeft');if(pi==2&&vparts(v).zich)r.push(pres(v,pi).replace(' zich',' u'));if(pi==1&&v.i=='kunnen')r.push('kan');if(pi==1&&v.i=='willen')r.push('wil');if(pi==1&&v.i=='zullen')r.push('zal');return r}
+const TENSES=[['pres','حال'],['past','گذشته ساده'],['perf','ماضی نقلی']];
+/* ---------- router ---------- */
+const views={home,lessons,practice,words,sentences,plan:planView,settings};
+function route(){const h=(location.hash||'#home').slice(1);let [v,arg]=h.split('-');if(v=='lesson'){lessonView(+arg);v='lessons'}else if(v=='drill'){startDrill(arg);v='practice'}else(views[v]||home)();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(v=='plan'||v=='settings'?'home':v)));window.scrollTo(0,0)}
+const app=$('#app');
+/* ---------- home ---------- */
+const PAT=`<svg class="pat" aria-hidden="true"><defs><pattern id="tl" width="64" height="64" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="62" height="62" fill="none" stroke="#fff" stroke-width="2"/><path d="M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="#fff"/><path d="M1 1l9 0 0 9M63 1l-9 0 0 9M1 63l9 0 0-9M63 63l-9 0 0-9" fill="none" stroke="#fff" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#tl)"/></svg>`;
+function home(){const acc=DB.tot.n?Math.round(DB.tot.ok/DB.tot.n*100):0;const wrong=Object.values(DB.it).filter(r=>r.w>0&&r.s<2).length;const nextL=LESSONS.findIndex((l,i)=>!(DB.les[i]>=1));
+app.innerHTML=`<section class="hero">${PAT}<div class="wrap"><h1>هلندی را بنویس، نه فقط بخوان</h1><p>هر روز ده دقیقه تمرین نوشتن. قاعده را بخوان، بعد خودت بنویس؛ اپ اشتباهاتت را نگه می‌دارد و دوباره می‌پرسد.</p>
+<div class="stats"><div class="stat"><b>${streak()}</b><span>روز پشت سر هم</span></div><div class="stat"><b>${DB.tot.n}</b><span>تمرین حل‌شده</span></div><div class="stat"><b>${acc}%</b><span>درصد درستی</span></div><div class="stat"><b>${wrong}</b><span>برای مرور</span></div></div></div></section>
+<div class="wrap sec"><h2>امروز</h2><div class="grid">
+${DB.plan?`<a class="card" href="#plan" style="border-color:var(--or)"><div class="ic">${curWeek()+1}</div><span class="meta">${doneToday()?'✓ امروز انجام شد':'امروز انجام نشده'}</span><h3>برنامه ۶ ماهه · هفته ${curWeek()+1}</h3><p>${esc(PLAN[curWeek()].t)} — ${esc(PLAN[curWeek()].g)}</p><div class="bar"><i style="width:${Math.round((curWeek()+1)/PLAN.length*100)}%"></i></div></a>`:`<a class="card" href="#plan" style="border-color:var(--or)"><div class="ic">۶</div><h3>برنامه ۶ ماهه را شروع کن</h3><p>۲۴ هفته، هر روز ۳۰ تا ۴۵ دقیقه، از صفر تا هلندی روزمره</p></a>`}
+${nextL>=0?`<a class="card" href="#lesson-${nextL}"><div class="ic">${nextL+1}</div><h3>درس بعدی: ${esc(LESSONS[nextL].t)}</h3><p>${esc(LESSONS[nextL].s)}</p></a>`:''}
+<a class="card" href="#drill-mix"><div class="ic">Mix</div><h3>تمرین ترکیبی روزانه</h3><p>کلمه، de/het، فعل و جمله با هم — ۱۵ سؤال</p></a>
+${wrong?`<a class="card" href="#drill-review"><div class="ic">!</div><h3>مرور اشتباهات</h3><p>${wrong} مورد که هنوز جا نیفتاده</p></a>`:''}
+</div>
+<h2 style="margin-top:28px">در این اپ</h2><div class="grid">
+<a class="card" href="#words"><h3>${V.nouns.items.length} اسم با de/het</h3><p>به همراه جمع و معنی فارسی</p></a>
+<a class="card" href="#words"><h3>${V.verbs.length} فعل</h3><p>صرف کامل در حال، گذشته و ماضی نقلی</p></a>
+<a class="card" href="#words"><h3>${V.words.items.length} کلمه دیگر</h3><p>صفت، قید، حروف اضافه، اعداد، سلام و احوالپرسی</p></a>
+<a class="card" href="#sentences"><h3>${S.items.length} جمله روزمره</h3><p>${S.cats.length} موضوع، با تلفظ</p></a>
+<a class="card" href="#lessons"><h3>${LESSONS.length} درس دستور زبان</h3><p>هر درس با تمرین نوشتنی</p></a>
+<a class="card" href="#words-pron"><h3>همه ضمایر</h3><p>فاعلی، مفعولی، ملکی، انعکاسی، اشاره</p></a>
+</div><p style="margin-top:20px"><a class="btn gh" href="#settings" style="text-decoration:none;display:inline-grid;place-items:center">تنظیمات صدا و پشتیبان</a></p><p class="note">پیشرفت شما فقط در همین مرورگر ذخیره می‌شود. تلفظ با صدای هلندیِ دستگاه شما پخش می‌شود؛ اگر صدایی نشنیدید، صدای هلندی را در تنظیمات گوشی نصب کنید.</p></div>`}
+/* ---------- lessons ---------- */
+function lessons(){app.innerHTML=`<div class="wrap sec"><h2>قواعد دستور زبان</h2><p class="note">هر درس را بخوانید، بعد «تمرین این درس» را بزنید. درس با ۸۰٪ درستی تمام‌شده حساب می‌شود.</p><div class="grid">${LESSONS.map((l,i)=>{const d=DB.les[i]||0;return`<a class="card" href="#lesson-${i}"><div class="ic">${i+1}</div><span class="meta">${d>=1?'✓ تمام‌شده':l.ex.length+' تمرین'}</span><h3>${esc(l.t)}</h3><p>${esc(l.s)}</p><div class="bar"><i style="width:${Math.round(d*100)}%"></i></div></a>`}).join('')}</div></div>`}
+function lessonView(i){const l=LESSONS[i];if(!l)return lessons();app.innerHTML=`<div class="wrap sec lesson"><button class="back" data-go="#lessons">→ همه درس‌ها</button><h2>${i+1}. ${esc(l.t)}</h2>${l.b}<div class="row" style="margin:20px 0"><a class="btn or" href="#drill-L${i}" style="text-decoration:none;display:inline-grid;place-items:center">تمرین این درس (${l.ex.length} سؤال)</a>${LESSONS[i+1]?`<a class="btn gh" href="#lesson-${i+1}" style="text-decoration:none;display:inline-grid;place-items:center">درس بعد ←</a>`:''}</div></div>`}
+/* ---------- practice menu ---------- */
+const MODES=[
+['word','نوشتن کلمه','معنی فارسی را می‌بینی، کلمه هلندی را می‌نویسی','Aa'],
+['dehet','de یا het','حرف تعریف درست را انتخاب کن','de'],
+['plural','جمع اسم‌ها','جمع هر اسم را بنویس','-en'],
+['conj','صرف فعل','فعل را با ضمیر و زمان درست بنویس','ik'],
+['pron','ضمایر','جای خالی را با ضمیر درست پر کن','hij'],
+['sent','ترجمه جمله','جمله فارسی را به هلندی بنویس','Zin'],
+['order','چیدن جمله','کلمه‌ها را به ترتیب درست بچین','1-2'],
+['dict','دیکته','گوش بده و آنچه می‌شنوی را بنویس','♪'],
+['mix','ترکیبی','همه‌چیز با هم','Mix'],
+['review','مرور اشتباهات','فقط مواردی که اشتباه نوشتی','!']];
+let filt={cat:-1,tense:'all'};
+function practice(){app.innerHTML=`<div class="wrap sec"><h2>تمرین</h2><p class="note">هر جلسه ۱۰ سؤال است. کلید Enter = بررسی / بعدی. موارد اشتباه بیشتر تکرار می‌شوند.</p>
+<div class="grid">${MODES.map(m=>`<a class="card" href="#drill-${m[0]}"><div class="ic">${esc(m[3])}</div><h3>${m[1]}</h3><p>${m[2]}</p></a>`).join('')}</div>
+<h3 style="margin-top:24px">تنظیمات</h3><p><a href="#settings">صدا، سرعت تلفظ و پشتیبان ←</a></p>
+<label class="toggle"><input type="checkbox" id="optArt" ${DB.opt.art?'checked':''}> در «نوشتن کلمه» حرف تعریف (de/het) را هم بنویسم</label>
+<div style="margin-top:12px"><div class="note">موضوع جملات برای ترجمه، چیدن و دیکته:</div><div class="row" id="catChips" style="margin-top:6px"><button class="chip ${filt.cat<0?'on':''}" data-cat="-1">همه</button>${S.cats.map((c,i)=>`<button class="chip ${filt.cat==i?'on':''}" data-cat="${i}">${esc(c)}</button>`).join('')}</div></div>
+<div style="margin-top:12px"><div class="note">زمان فعل در «صرف فعل»:</div><div class="row" style="margin-top:6px">${[['all','همه'],...TENSES].map(t=>`<button class="chip ${filt.tense==t[0]?'on':''}" data-tense="${t[0]}">${t[1]}</button>`).join('')}</div></div></div>`}
+/* ---------- item generators ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let SC=null;const nP=()=>SC&&SC.n.length?SC.n:V.nouns.items,wP=()=>SC&&SC.w.length?SC.w:V.words.items,vP=()=>SC&&SC.v.length?SC.v:V.verbs;
+function pickW(pool,idf){/* weight: unseen/wrong first */const sc=pool.map(x=>{const r=DB.it[idf(x)];let w=r?(r.s>=3?0.4:r.s==0?3+r.w:1.5):2;return w*Math.random()});let bi=0;sc.forEach((v,i)=>{if(v>sc[bi])bi=i});return pool[bi]}
+function genWord(){const useN=Math.random()<.6;if(useN){const n=pickW(nP(),x=>'n:'+x[2]);const a=DB.opt.art?[n[1]+' '+n[2]]:[n[2],n[1]+' '+n[2]];return{id:'n:'+n[2],kind:'type',tag:'نوشتن کلمه · '+V.nouns.cats[n[0]],q:n[4],qs:DB.opt.art?'اسم را همراه de یا het بنویس':'کلمه هلندی را بنویس',ans:a,show:n[1]+' '+n[2],say:n[1]+' '+n[2],rule:nounRule(n)}}const w=pickW(wP().filter(x=>!/[\/]/.test(x[1])),x=>'w:'+x[1]);return{id:'w:'+w[1],kind:'type',tag:'نوشتن کلمه · '+V.words.cats[w[0]],q:w[2],qs:'کلمه هلندی را بنویس',ans:[w[1]],show:w[1],say:w[1]}}
+function nounRule(n){return `حرف تعریف: <b>${nl(n[1])}</b>${n[3]!='-'?` · جمع: ${nl('de '+n[3])}`:''}`}
+function genDehet(){const n=pickW(nP().filter(x=>x[1]=='de'||x[1]=='het'),x=>'a:'+x[2]);return{id:'a:'+n[2],kind:'choice',tag:'de یا het',q:n[2],qnl:true,qs:n[4],opts:['de','het'],ans:[n[1]],show:n[1]+' '+n[2],say:n[1]+' '+n[2],rule:hetRule(n)}}
+function hetRule(n){const w=n[2];if(/je$/.test(w))return'همه اسم‌های تصغیر (‎-je‎) het هستند.';if(/(heid|ing|tie|teit)$/.test(w))return'اسم‌های با پسوند ‎-heid, -ing, -tie, -teit‎ همیشه de هستند.';if(/(ment|um)$/.test(w)&&n[1]=='het')return'پسوندهای ‎-ment, -um‎ معمولاً het هستند.';if(/^(ge|be|ver)/.test(w)&&n[1]=='het')return'بسیاری از اسم‌های با ‎ge-, be-, ver-‎ het هستند.';return n[3]!='-'?`جمع: ${nl('de '+n[3])} (جمع همیشه de است)`:'این را همراه حرف تعریفش حفظ کن.'}
+function genPlural(){let pl=nP().filter(x=>x[3]!='-'&&x[3]!=x[2]);if(!pl.length)pl=V.nouns.items.filter(x=>x[3]!='-'&&x[3]!=x[2]);const n=pickW(pl,x=>'p:'+x[2]);return{id:'p:'+n[2],kind:'type',tag:'جمع اسم‌ها',q:n[1]+' '+n[2],qnl:true,qs:n[4]+' — جمع را بنویس (بدون de)',ans:[n[3],'de '+n[3]],show:n[3],say:'de '+n[3],rule:plRule(n[2],n[3])}}
+function plRule(s,p){if(p.endsWith("'s"))return"اسم‌هایی که به مصوت ختم می‌شوند ‎'s‎ می‌گیرند.";if(p==s+'s')return'اسم‌های با ‎-el, -em, -en, -er, -je‎ معمولاً ‎-s‎ می‌گیرند.';if(p.endsWith('eren'))return'جمع بی‌قاعده ‎-eren‎ (مثل kinderen).';if(p==s+'en')return'بیشتر اسم‌ها ‎-en‎ می‌گیرند.';if(p.endsWith('en'))return'‎-en‎ با قاعده املایی (مصوت بلند، دوبل شدن حرف یا f→v / s→z).';return'جمع بی‌قاعده — حفظش کن.'}
+function genConj(){const pool=vP().filter(v=>{const p=vparts(v);return!p.post||['wakker','boodschappen'].includes(p.post)});const v=pickW(pool,x=>'v:'+x.i);const pi=Math.floor(Math.random()*8);let ts=filt.tense=='all'?rnd(['pres','pres','past','perf']):filt.tense;if(ts=='perf'&&(v.pt=='-'||vparts(v).post))ts='pres';const ans=ts=='pres'?presAlt(v,pi):ts=='past'?[past(v,pi)]:perf(v,pi);const tl=TENSES.find(t=>t[0]==ts)[1];return{id:'v:'+v.i,kind:'type',tag:'صرف فعل · '+tl,q:`${PERS[pi][0]} + ${v.i}`,qnl:true,qs:`${v.f} — ${PERS[pi][1]}، زمان ${tl}${ts=='perf'?' (فعل کمکی + صفت مفعولی)':''}`,ans,show:PERS[pi][0]+' '+ans[0],say:PERS[pi][0]+' '+ans[0],rule:conjRule(v,pi,ts)}}
+function conjRule(v,pi,ts){if(ts=='pres'){if(v.p)return'فعل بی‌قاعده: '+[0,1,3,5].map(i=>nl(PERS[i][0]+' '+pres(v,i))).join(' · ');return pi==0?'ik = ریشه فعل':pi<=4?'jij / u / hij / zij = ریشه + t':'جمع = مصدر'}if(ts=='past')return`گذشته: مفرد ${nl(v.ps)} · جمع ${nl(v.pp)}`;return`کمکی: ${v.a=='z'?nl('zijn'):v.a=='h'?nl('hebben'):nl('hebben / zijn')} · صفت مفعولی: ${nl(v.pt)}`}
+function genPron(){const i=Math.floor(Math.random()*PRON_EX.length);const e=PRON_EX[i];return{id:'pr:'+i,kind:'type',tag:'ضمایر',q:e[0],qnl:true,qs:'جای خالی: '+e[1],ans:splitAns(e[2]),show:e[0].replace('___',splitAns(e[2])[0]),say:e[0].replace('___',splitAns(e[2])[0])}}
+function sentPool(){if(SC&&SC.s.length)return SC.s;return S.items.filter(x=>filt.cat<0||x[0]==filt.cat)}
+function genSent(){const s=pickW(sentPool(),x=>'s:'+x[1]);return{id:'s:'+s[1],kind:'type',tag:'ترجمه · '+S.cats[s[0]],q:s[2],qs:'به هلندی بنویس',ans:[s[1]],show:s[1],say:s[1],diff:true}}
+function genOrder(){const pool=sentPool().filter(x=>{const n=x[1].split(' ').length;return n>=3&&n<=10});const s=pickW(pool,x=>'o:'+x[1]);const toks=norm(s[1]).split(' ');let sh=[...toks];for(let k=0;k<6&&sh.join()==toks.join();k++)sh=[...toks].sort(()=>Math.random()-.5);return{id:'o:'+s[1],kind:'order',tag:'چیدن جمله',q:s[2],qs:'کلمه‌ها را به ترتیب درست بچین',tiles:sh,ans:[s[1]],show:s[1],say:s[1]}}
+function genDict(){const s=pickW(sentPool().filter(x=>x[1].split(' ').length<=9),x=>'d:'+x[1]);return{id:'d:'+s[1],kind:'dict',tag:'دیکته',q:'',qs:'گوش بده و بنویس',ans:[s[1]],show:s[1],say:s[1],fa:s[2],diff:true}}
+const GEN={word:genWord,dehet:genDehet,plural:genPlural,conj:genConj,pron:genPron,sent:genSent,order:genOrder,dict:genDict};
+/* targeted generators so review hits the exact item */
+function byId(id){const t=id.split(':')[0],key=id.slice(id.indexOf(':')+1);let g;
+ if(t=='n'||t=='a'||t=='p'){const n=V.nouns.items.find(x=>x[2]==key);if(!n)return null;if(t=='n')g={id,kind:'type',tag:'مرور · کلمه',q:n[4],qs:'اسم را همراه de یا het بنویس',ans:[n[1]+' '+n[2],...(DB.opt.art?[]:[n[2]])],show:n[1]+' '+n[2],say:n[1]+' '+n[2],rule:nounRule(n)};if(t=='a')g={id,kind:'choice',tag:'مرور · de یا het',q:n[2],qnl:true,qs:n[4],opts:['de','het'],ans:[n[1]],show:n[1]+' '+n[2],say:n[1]+' '+n[2],rule:hetRule(n)};if(t=='p')g={id,kind:'type',tag:'مرور · جمع',q:n[1]+' '+n[2],qnl:true,qs:n[4]+' — جمع را بنویس',ans:[n[3],'de '+n[3]],show:n[3],say:'de '+n[3],rule:plRule(n[2],n[3])};return g}
+ if(t=='w'){const w=V.words.items.find(x=>x[1]==key);return w&&{id,kind:'type',tag:'مرور · کلمه',q:w[2],qs:'کلمه هلندی را بنویس',ans:[w[1]],show:w[1],say:w[1]}}
+ if(t=='s'||t=='o'||t=='d'){const s=S.items.find(x=>x[1]==key);if(!s)return null;return{id,kind:'type',tag:'مرور · ترجمه',q:s[2],qs:'به هلندی بنویس',ans:[s[1]],show:s[1],say:s[1],diff:true}}
+ if(t=='pr'){const e=PRON_EX[+key];return e&&{id,kind:'type',tag:'مرور · ضمایر',q:e[0],qnl:true,qs:'جای خالی: '+e[1],ans:splitAns(e[2]),show:e[0].replace('___',splitAns(e[2])[0]),say:e[0].replace('___',splitAns(e[2])[0])}}
+ if(t=='v'){const v=V.verbs.find(x=>x.i==key);if(!v)return null;const pi=Math.floor(Math.random()*8);return{id,kind:'type',tag:'مرور · صرف فعل (حال)',q:`${PERS[pi][0]} + ${v.i}`,qnl:true,qs:`${v.f} — ${PERS[pi][1]}، زمان حال`,ans:presAlt(v,pi),show:PERS[pi][0]+' '+pres(v,pi),say:PERS[pi][0]+' '+pres(v,pi),rule:conjRule(v,pi,'pres')}}
+ return null}
+function genLesson(i,k){const e=LESSONS[i].ex[k];return{id:'L'+i+':'+k,kind:'type',tag:'درس '+(i+1)+' · '+LESSONS[i].t,q:e[0],qs:'جواب را به هلندی بنویس',ans:splitAns(e[1]),show:splitAns(e[1])[0],say:splitAns(e[1])[0],qmix:true}}
+/* ---------- 6-month plan ---------- */
+const DAY=864e5;function midnight(d){d=new Date(d);d.setHours(0,0,0,0);return d.getTime()}
+function curWeek(){if(!DB.plan)return-1;const k=Math.floor((midnight(Date.now())-DB.plan.start)/(7*DAY))+(DB.plan.off||0);return Math.max(0,Math.min(PLAN.length-1,k))}
+function weekScope(k){const p=PLAN[k],late=k>=PLAN.length-2;const vEnd=k<12?Math.ceil((k+1)*V.verbs.length/12):V.verbs.length;
+ return{l:p.l.length?p.l:late?LESSONS.map((_,i)=>i):[],n:p.n.length?V.nouns.items.filter(x=>p.n.includes(x[0])):[],w:p.w.length?V.words.items.filter(x=>p.w.includes(x[0])):[],v:V.verbs.slice(0,vEnd),s:p.s.length?S.items.filter(x=>p.s.includes(x[0])):[]}}
+function weekDays(k){if(!DB.plan)return 0;const ws=DB.plan.start+(k-(DB.plan.off||0))*7*DAY;let c=0;for(const d in DB.plan.days||{}){const t=+d;if(t>=ws&&t<ws+7*DAY)c++}return c}
+function doneToday(){return DB.plan&&DB.plan.days&&DB.plan.days[midnight(Date.now())]!=null}
+function todayItems(){const k=curWeek();SC=weekScope(k);const it=[],seen=new Set();const add=g=>{if(g&&!seen.has(g.id)){seen.add(g.id);it.push(g)}};
+ const lx=[];SC.l.forEach(i=>LESSONS[i].ex.forEach((_,j)=>lx.push([i,j])));lx.sort(()=>Math.random()-.5).slice(0,4).forEach(([i,j])=>add(genLesson(i,j)));
+ SC=null;Object.entries(DB.it).filter(([k,r])=>r.w>0&&r.s<2).sort(()=>Math.random()-.5).slice(0,3).map(([k])=>byId(k)).filter(Boolean).forEach(add);SC=weekScope(k);
+ const plan=[['word',4],['dehet',3],['conj',3],['sent',2],['order',1],['dict',1],['plural',1]];
+ for(const [m,c] of plan){let g=0;for(let x=0;x<c&&g<30;g++){const n=it.length;add(GEN[m]());if(it.length>n)x++}}
+ SC=null;
+ while(it.length<20){add(genPron())}
+ return it.slice(0,20).sort(()=>Math.random()-.5)}
+function planView(){if(!DB.plan){app.innerHTML=`<div class="wrap sec"><h2>برنامه ۶ ماهه</h2>${planIntro()}<button class="btn or" data-act="startplan">شروع از امروز</button></div>`;return}
+ const k=curWeek(),p=PLAN[k],sc=weekScope(k);const dd=weekDays(k);
+ app.innerHTML=`<div class="wrap sec"><h2>هفته ${k+1} از ${PLAN.length}: ${esc(p.t)}</h2><p>${esc(p.g)}</p><div class="bar"><i style="width:${Math.round((k+1)/PLAN.length*100)}%"></i></div>
+<div class="pcard"><h3>کارهای این هفته</h3><ul class="chk">
+<li>${dd>=5?'✓':'○'} تمرین روزانه: ${dd} از ۵ روز ${doneToday()?'(امروز انجام شد)':''}</li>
+${p.l.map(i=>`<li>${(DB.les[i]||0)>=1?'✓':'○'} درس ${i+1}: <a href="#lesson-${i}">${esc(LESSONS[i].t)}</a></li>`).join('')}
+${sc.n.length?`<li>○ ${sc.n.length} اسم جدید: ${p.n.map(i=>esc(V.nouns.cats[i])).join('، ')} — <a href="#words">فهرست</a></li>`:''}
+${sc.w.length?`<li>○ ${sc.w.length} کلمه: ${p.w.map(i=>esc(V.words.cats[i])).join('، ')}</li>`:''}
+${sc.s.length?`<li>○ ${sc.s.length} جمله: ${p.s.map(i=>esc(S.cats[i])).join('، ')} — هر روز ۲۰ تا را گوش کن و بلند تکرار کن</li>`:''}
+</ul><div class="row"><a class="btn or" href="#drill-today" style="text-decoration:none;display:inline-grid;place-items:center">${doneToday()?'یک دور دیگر تمرین امروز':'تمرین امروز (۲۰ سؤال)'}</a></div></div>
+<div class="row" style="margin:8px 0 18px"><button class="btn gh" data-wk="-1" ${k==0?'disabled':''}>→ هفته قبل</button><button class="btn gh" data-wk="1" ${k>=PLAN.length-1?'disabled':''}>هفته بعد ←</button></div>
+<p class="note">اگر هفته را زودتر تمام کردی یا عقب افتادی، با این دکمه‌ها جابه‌جا شو. هدف هر روز: ۳۰ تا ۴۵ دقیقه.</p>
+<h3 style="margin-top:20px">همه ۲۴ هفته</h3>${PLAN.map((w,i)=>`<div class="wk ${i==k?'now':i<k?'past':''}"><b class="n">${i+1}</b><div><b>${esc(w.t)}</b><div class="note">${esc(w.g)}</div></div></div>`).join('')}</div>`}
+function planIntro(){return`<p>۲۴ هفته، هر روز ۳۰ تا ۴۵ دقیقه. ۱۲ هفته اول همه دستور زبان پایه و کلمات اصلی است. ۱۲ هفته دوم نوشتن جمله، دیکته و مرور است تا هلندی روزمره را راحت بنویسی و بفهمی (سطح A2 تا B1).</p>
+<ul class="chk"><li>هر روز: «تمرین امروز» (حدود ۱۵ دقیقه، ۲۰ سؤال از محتوای همان هفته + مرور اشتباهات)</li><li>هر هفته: ۱ یا ۲ درس دستور + تمرین آن درس</li><li>هر روز: ۲۰ جمله هفته را گوش کن و بلند تکرار کن</li><li>حداقل ۵ روز در هفته</li></ul>`}
+/* ---------- settings ---------- */
+function settings(){const vs=nlVoices();const r=DB.opt.rate||.9;app.innerHTML=`<div class="wrap sec"><h2>تنظیمات</h2>
+<div class="set"><h3>صدای تلفظ</h3>${vs.length?`<select id="vsel">${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${voice&&voice.voiceURI==v.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>`:`<select id="vsel" hidden></select><p class="tip">هیچ صدای هلندی روی این دستگاه پیدا نشد. آیفون: Settings ← Accessibility ← Spoken Content ← Voices ← Dutch و یک صدا (ترجیحاً Enhanced) دانلود کن. اندروید: Settings ← Text-to-speech ← Google ← Install voice data ← Nederlands. بعد اپ را دوباره باز کن.</p>`}
+<p style="margin:12px 0 4px">سرعت: <b id="rv">${r.toFixed(2)}</b></p><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${r}">
+<div class="row" style="margin-top:10px"><button class="btn" data-say="Goedemorgen! Hoe gaat het met je? Ik leer elke dag Nederlands.">امتحان صدا</button></div></div>
+<div class="set"><h3>تمرین</h3><label class="toggle"><input type="checkbox" id="optArt" ${DB.opt.art?'checked':''}> در «نوشتن کلمه» حرف تعریف (de/het) را هم بنویسم</label></div>
+<div class="set"><h3>پشتیبان پیشرفت</h3><p class="note">پیشرفت فقط روی همین دستگاه است. برای انتقال به گوشی دیگر، متن پشتیبان را کپی کن و آنجا در همین کادر بگذار و «بازگردانی» را بزن.</p>
+<textarea id="bk" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn gh" data-act="export">ساخت و کپی پشتیبان</button><button class="btn gh" data-act="import">بازگردانی</button></div><p class="note" id="bkmsg"></p></div>
+<div class="set"><h3>برنامه ۶ ماهه</h3>${DB.plan?`<p class="note">شروع: ${new Date(DB.plan.start).toLocaleDateString('fa-IR')}</p><button class="btn gh" data-act="resetplan">شروع دوباره برنامه از امروز</button>`:`<button class="btn or" data-act="startplan">شروع برنامه</button>`}</div></div>`}
+let D=null;
+function startDrill(mode){let items=[];const N=mode=='mix'?15:10;
+ if(mode=='today'){if(!DB.plan){location.hash='#plan';return}items=todayItems()}
+ else if(mode&&mode[0]=='L'){const i=+mode.slice(1);if(!LESSONS[i])return practice();items=LESSONS[i].ex.map((_,k)=>genLesson(i,k)).sort(()=>Math.random()-.5)}
+ else if(mode=='review'){const ids=Object.entries(DB.it).filter(([k,r])=>r.w>0&&r.s<2).sort((a,b)=>b[1].w-a[1].w).map(([k])=>k);items=ids.slice(0,10).map(byId).filter(Boolean);if(!items.length){app.innerHTML=`<div class="wrap sec"><div class="pcard sum"><h2>چیزی برای مرور نیست</h2><p>هنوز اشتباهی ثبت نشده. یک تمرین دیگر را شروع کن.</p><a class="btn" href="#practice" style="text-decoration:none;display:inline-grid;place-items:center">تمرین‌ها</a></div></div>`;return}}
+ else{const g=GEN[mode]?[mode]:['word','dehet','conj','pron','sent','order','plural','dict'];const seen=new Set();let guard=0;while(items.length<N&&guard++<200){const it=GEN[rnd(g)]();if(!seen.has(it.id)){seen.add(it.id);items.push(it)}}}
+ D={mode,items,i:0,ok:0,done:false,wrong:[]};renderQ()}
+function renderQ(){const it=D.items[D.i];D.done=false;D.pick=[];const pct=Math.round(D.i/D.items.length*100);
+ let body='';
+ if(it.kind=='type'||it.kind=='dict')body=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="nl" placeholder="اینجا بنویس…"><div class="keys">${['é','ë','ï','ö',"'"].map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`;
+ if(it.kind=='choice')body=`<div class="big2">${it.opts.map(o=>`<button data-opt="${o}" lang="nl">${o}</button>`).join('')}</div>`;
+ if(it.kind=='order')body=`<div class="tilezone" id="tz"></div><div class="tilebank" id="tb">${it.tiles.map((t,k)=>`<button class="tw" data-tile="${k}" lang="nl">${esc(t)}</button>`).join('')}</div>`;
+ const qhtml=it.kind=='dict'?`<div class="row">${sayBtn(it.say,'lg')}<button class="btn gh" data-slow="${esc(it.say)}">آهسته‌تر</button></div>`:`<div class="q" ${it.qnl?'lang="nl"':it.qmix?'dir="auto"':''}>${esc(it.q)}</div>`;
+ app.innerHTML=`<div class="wrap sec"><button class="back" data-go="${D.mode[0]=='L'?'#lesson-'+D.mode.slice(1):D.mode=='today'?'#plan':'#practice'}">→ خروج</button>
+<div class="pcard"><div class="ptop"><span>${esc(it.tag)}</span><span>${D.i+1} از ${D.items.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div>
+${qhtml}<div class="qs">${esc(it.qs)}</div>${body}<div id="fb"></div>
+<div class="row" style="margin-top:14px" id="acts">${it.kind!='choice'?`<button class="btn" id="chk">بررسی</button>`:''}${it.kind=='type'||it.kind=='dict'?`<button class="btn gh" id="hint">راهنما</button>`:''}<button class="btn gh" id="skip">نمی‌دانم</button></div></div></div>`;
+ const a=$('#ans');if(a)a.focus({preventScroll:true});if(it.kind=='dict')setTimeout(()=>say(it.say),250)}
+function finish(res,user){const it=D.items[D.i];D.done=true;const ok=res=='ok';if(ok)D.ok++;else D.wrong.push(it);mark(it.id,ok);
+ if(D.mode[0]=='L'){/* lesson progress */}
+ let html=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'آفرین، درست است!':res=='near'?'خیلی نزدیک بود — یک غلط املایی کوچک':res=='skip'?'جواب درست:':'درست نیست'}</b>`;
+ if(!ok&&it.diff&&user){const d=diff(user,it.ans[0]);html+=`<div class="cor" lang="nl">${d.u}</div><div class="cor" lang="nl">${d.c}</div>`}
+ else html+=`<div class="cor"><span lang="nl">${esc(it.show)}</span> ${sayBtn(it.say)}</div>`;
+ if(it.ans.length>1&&!ok)html+=`<div class="rule">جواب‌های قابل قبول: ${it.ans.map(x=>nl(x)).join(' · ')}</div>`;
+ if(it.kind=='dict')html+=`<div class="rule">معنی: ${esc(it.fa)}</div>`;
+ if(it.rule)html+=`<div class="rule">${it.rule}</div>`;html+='</div>';$('#fb').innerHTML=html;
+ $('#acts').innerHTML=`<button class="btn or" id="next">${D.i+1<D.items.length?'بعدی':'پایان'}</button>`;$('#next').focus({preventScroll:true});if(ok)say(it.say)}
+function summary(){const p=Math.round(D.ok/D.items.length*100);if(D.mode=='today'&&DB.plan){DB.plan.days=DB.plan.days||{};DB.plan.days[midnight(Date.now())]=p;save()}if(D.mode[0]=='L'){const i=+D.mode.slice(1);DB.les[i]=Math.max(DB.les[i]||0,p>=80?1:p/100);save()}
+ app.innerHTML=`<div class="wrap sec"><div class="pcard sum"><div class="n">${D.ok}/${D.items.length}</div><h2>${p>=80?'عالی بود!':p>=50?'خوب بود، ادامه بده':'تمرین بیشتر لازم است'}</h2>
+${D.wrong.length?`<div style="text-align:start;margin:14px 0"><b>این‌ها را دوباره ببین:</b><div class="list" style="margin-top:6px">${D.wrong.map(w=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(w.show)}</div><div class="fa" ${w.qnl?'lang="nl"':''}>${esc(w.kind=='dict'?w.fa:w.q)}</div></div>${sayBtn(w.say)}</div>`).join('')}</div></div>`:''}
+<div class="row" style="justify-content:center"><button class="btn or" data-go="#drill-${D.mode}" data-re="1">یک دور دیگر</button><a class="btn gh" href="${D.mode[0]=='L'?'#lesson-'+D.mode.slice(1):D.mode=='today'?'#plan':'#practice'}" style="text-decoration:none;display:inline-grid;place-items:center">بازگشت</a></div></div></div>`}
+function doCheck(){const it=D.items[D.i];if(D.done)return next();if(it.kind=='choice')return;if(it.kind=='order'){const u=D.pick.map(k=>it.tiles[k]).join(' ');if(!D.pick.length)return;return finish(norm(u)==norm(it.ans[0])?'ok':'bad',u)}const v=$('#ans').value;if(!v.trim())return;finish(check(v,it.ans),v)}
+function next(){D.i++;if(D.i>=D.items.length)summary();else renderQ()}
+/* ---------- words ---------- */
+let wtab='nouns',wq='',wcat=-1,wlim=80;
+function words(sub){if(location.hash=='#words-pron')wtab='pron';app.innerHTML=`<div class="wrap sec"><h2>واژه‌ها</h2><div class="row" id="wtabs">${[['nouns','اسم‌ها (de/het)'],['verbs','فعل‌ها'],['words','کلمات دیگر'],['pron','ضمایر']].map(t=>`<button class="chip ${wtab==t[0]?'on':''}" data-wtab="${t[0]}">${t[1]}</button>`).join('')}</div><div id="wbody"></div></div>`;renderW()}
+function renderW(){const b=$('#wbody');if(!b)return;
+ if(wtab=='pron'){b.innerHTML=PRONOUNS.map(g=>`<h3 style="margin-top:18px">${g.h}</h3><table class="pt"><tr><th>فارسی</th><th>هلندی</th><th>بی‌تأکید</th><th></th></tr>${g.r.map(r=>`<tr><td>${esc(r[0])}</td><td><b lang="nl">${esc(r[1])}</b></td><td lang="nl">${esc(r[2])}</td><td>${sayBtn(r[1].replace(/ \/ .*/,''))}</td></tr>`).join('')}</table>`).join('')+`<a class="btn or" href="#drill-pron" style="text-decoration:none;display:inline-grid;place-items:center">تمرین ضمایر</a>`;return}
+ const cats=wtab=='nouns'?V.nouns.cats:wtab=='words'?V.words.cats:null;
+ let html=`<input class="search" id="wq" placeholder="جستجو به فارسی یا هلندی…" value="${esc(wq)}">`;
+ if(cats)html+=`<div class="row" style="margin-bottom:8px"><button class="chip ${wcat<0?'on':''}" data-wcat="-1">همه</button>${cats.map((c,i)=>`<button class="chip ${wcat==i?'on':''}" data-wcat="${i}">${esc(c)}</button>`).join('')}</div>`;
+ const q=wq.trim().toLowerCase();let rows=[];
+ if(wtab=='nouns')rows=V.nouns.items.filter(n=>(wcat<0||n[0]==wcat)&&(!q||n[2].toLowerCase().includes(q)||n[4].includes(q))).map(n=>`<div class="li"><div class="tx"><div class="nl" lang="nl"><span class="art ${n[1]}">${n[1]}</span>${esc(n[2])}${n[3]!='-'?` <span class="note">· mv. ${esc(n[3])}</span>`:''}</div><div class="fa">${esc(n[4])}</div></div>${sayBtn(n[1]+' '+n[2])}</div>`);
+ if(wtab=='words')rows=V.words.items.filter(w=>(wcat<0||w[0]==wcat)&&(!q||w[1].toLowerCase().includes(q)||w[2].includes(q))).map(w=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(w[1])}</div><div class="fa">${esc(w[2])}</div></div>${sayBtn(w[1])}</div>`);
+ if(wtab=='verbs')rows=V.verbs.map((v,i)=>[v,i]).filter(([v])=>!q||v.i.includes(q)||v.f.includes(q)).map(([v,i])=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(v.i)}${v.s?' <span class="note">(جداشدنی)</span>':''}</div><div class="fa">${esc(v.f)} · <span lang="nl">${esc(v.ps)} – ${esc(v.a=='z'?'is':'heeft')} ${esc(v.pt=='-'?'—':v.pt)}</span></div></div><button class="btn gh" data-verb="${i}" style="min-height:40px;padding:6px 12px">صرف</button></div><div id="vd${i}"></div>`);
+ html+=`<div class="note">${rows.length} مورد</div><div class="list">${rows.slice(0,wlim).join('')}</div>${rows.length>wlim?`<button class="btn gh more" id="wmore">نمایش بیشتر (${rows.length-wlim})</button>`:''}`;
+ b.innerHTML=html;const inp=$('#wq');if(inp&&document.activeElement!==inp&&wq){inp.focus();inp.setSelectionRange(wq.length,wq.length)}}
+function verbTable(v){const pf=v.pt=='-'?null:true;return`<div style="padding:8px 0 14px"><table class="vt"><tr><th></th><th>حال</th><th>گذشته</th><th>ماضی نقلی</th></tr>${[0,1,3,5,6,7].map(pi=>`<tr><td lang="nl"><b>${PERS[pi][0]}</b></td><td lang="nl">${esc(pres(v,pi))}</td><td lang="nl">${esc(past(v,pi))}</td><td lang="nl">${pf?esc(perf(v,pi).join(' / ')):'—'}</td></tr>`).join('')}</table><div class="row" style="margin-top:6px">${sayBtn('ik '+pres(v,0)+', jij '+pres(v,1)+', hij '+pres(v,3)+', wij '+pres(v,5))}<span class="note">کمکی ماضی نقلی: ${v.a=='z'?'zijn':v.a=='h'?'hebben':'hebben یا zijn'}</span></div></div>`}
+/* ---------- sentences ---------- */
+let sq='',scat=-1,slim=60;
+function sentences(){app.innerHTML=`<div class="wrap sec"><h2>${S.items.length} جمله روزمره</h2><p class="note">روی دکمه بزنید تا بشنوید. برای تمرین نوشتن این جمله‌ها، «ترجمه جمله»، «چیدن جمله» یا «دیکته» را در بخش تمرین بزنید.</p><input class="search" id="sq" placeholder="جستجو…" value="${esc(sq)}"><div class="row">${['همه',...S.cats].map((c,i)=>`<button class="chip ${scat==i-1?'on':''}" data-scat="${i-1}">${esc(c)}</button>`).join('')}</div><div id="sbody"></div></div>`;renderS()}
+function renderS(){const q=sq.trim().toLowerCase();const rows=S.items.filter(s=>(scat<0||s[0]==scat)&&(!q||s[1].toLowerCase().includes(q)||s[2].includes(q)));$('#sbody').innerHTML=`<div class="note" style="margin-top:8px">${rows.length} جمله${scat>=0?` · <a href="#drill-sent" data-setcat="${scat}">تمرین همین موضوع</a>`:''}</div><div class="list">${rows.slice(0,slim).map(s=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(s[1])}</div><div class="fa">${esc(s[2])}</div></div>${sayBtn(s[1])}</div>`).join('')}</div>${rows.length>slim?`<button class="btn gh more" id="smore">نمایش بیشتر (${rows.length-slim})</button>`:''}`}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.say!==undefined){say(t.dataset.say);return}
+ if(t.dataset.slow!==undefined){say(t.dataset.slow,.65);return}
+ if(t.dataset.go){if(t.dataset.re&&location.hash==t.dataset.go)route();else location.hash=t.dataset.go;return}
+ if(t.matches('.lesson b[lang=nl]'))return;
+ if(t.id=='chk')return doCheck();if(t.id=='next')return next();
+ if(t.id=='skip'){const it=D.items[D.i];return finish('skip',it.kind=='order'?'':($('#ans')||{}).value||'')}
+ if(t.id=='hint'){const it=D.items[D.i],a=$('#ans'),ans=it.ans[0];const cur=a.value;let k=0;while(k<cur.length&&k<ans.length&&cur[k].toLowerCase()==ans[k].toLowerCase())k++;a.value=ans.slice(0,Math.min(ans.length,k+(k<2?2:1)));a.focus();return}
+ if(t.dataset.k){const a=$('#ans');const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+t.dataset.k+a.value.slice(a.selectionEnd??p);a.focus();a.setSelectionRange(p+1,p+1);return}
+ if(t.dataset.opt&&!D.done){const it=D.items[D.i];const ok=t.dataset.opt==it.ans[0];t.classList.add(ok?'sel-ok':'sel-bad');if(!ok)document.querySelector(`[data-opt="${it.ans[0]}"]`).classList.add('sel-ok');return finish(ok?'ok':'bad',t.dataset.opt)}
+ if(t.dataset.tile!==undefined&&!D.done){const k=+t.dataset.tile;if(t.parentNode.id=='tb'){D.pick.push(k);$('#tz').appendChild(t)}else{D.pick.splice(D.pick.indexOf(k),1);$('#tb').appendChild(t)}return}
+ if(t.dataset.cat!==undefined){filt.cat=+t.dataset.cat;return practice()}
+ if(t.dataset.tense){filt.tense=t.dataset.tense;return practice()}
+ if(t.dataset.wtab){wtab=t.dataset.wtab;wq='';wcat=-1;wlim=80;if(location.hash=='#words-pron')history.replaceState(null,'','#words');return words()}
+ if(t.dataset.wcat!==undefined){wcat=+t.dataset.wcat;wlim=80;return renderW()}
+ if(t.id=='wmore'){wlim+=120;return renderW()}
+ if(t.dataset.verb!==undefined){const i=+t.dataset.verb,box=$('#vd'+i);box.innerHTML=box.innerHTML?'':verbTable(V.verbs[i]);return}
+ if(t.dataset.scat!==undefined){scat=+t.dataset.scat;slim=60;return sentences()}
+ if(t.id=='smore'){slim+=100;return renderS()}
+ if(t.dataset.setcat!==undefined){filt.cat=+t.dataset.setcat}
+ if(t.dataset.wk){DB.plan.off=(DB.plan.off||0)+(+t.dataset.wk);save();return planView()}
+ if(t.dataset.act)return act(t.dataset.act);
+});
+document.addEventListener('click',e=>{const b=e.target.closest('.lesson b[lang=nl]');if(b)say(b.textContent)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&D&&$('.pcard')&&!$('.sum')){e.preventDefault();doCheck()}});
+document.addEventListener('input',e=>{if(e.target.id=='wq'){wq=e.target.value;wlim=80;renderW()}if(e.target.id=='sq'){sq=e.target.value;slim=60;renderS()}});
+document.addEventListener('change',e=>{if(e.target.id=='optArt'){DB.opt.art=e.target.checked;save()}if(e.target.id=='vsel'){DB.opt.voice=e.target.value;save();pickVoice();say('Hallo, ik ben je nieuwe stem.')}if(e.target.id=='rate'){DB.opt.rate=+e.target.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id=='rate'){$('#rv').textContent=(+e.target.value).toFixed(2)}});
+function act(a){if(a=='startplan'||a=='resetplan'){DB.plan={start:midnight(Date.now()),off:0,days:{}};save();location.hash='#plan';if(location.hash=='#plan')planView();return}
+ if(a=='export'){const t=JSON.stringify(DB);$('#bk').value=t;try{navigator.clipboard.writeText(t).then(()=>{$('#bkmsg').textContent='کپی شد. آن را جایی امن (مثلاً یادداشت‌ها) ذخیره کن.'},()=>{$('#bkmsg').textContent='متن را دستی انتخاب و کپی کن.'})}catch(e){$('#bkmsg').textContent='متن را دستی انتخاب و کپی کن.'}return}
+ if(a=='import'){try{const d=JSON.parse($('#bk').value);if(!d||typeof d!='object'||!d.it)throw 0;DB=d;load2();save();$('#bkmsg').textContent='پیشرفت بازگردانی شد.'}catch(e){$('#bkmsg').textContent='این متن پشتیبان معتبر نیست.'}}}
+function load2(){DB.it=DB.it||{};DB.days=DB.days||[];DB.tot=DB.tot||{n:0,ok:0};DB.les=DB.les||{};DB.opt=DB.opt||{art:true}}
+window.addEventListener('hashchange',route);
+/* ---------- boot ---------- */
+load();try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+Promise.all([fetch('vocab.json').then(r=>r.json()),fetch('sentences.json').then(r=>r.json())]).then(([v,s])=>{V=v;S=s;route()}).catch(()=>{app.innerHTML='<div class="wrap sec"><p>بارگذاری داده‌ها انجام نشد. صفحه را دوباره باز کنید.</p></div>'});
+}
+</script>
+</body>
+</html>
