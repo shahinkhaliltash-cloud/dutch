@@ -61,5 +61,6 @@ function word(w){
  if(/^[^\u064E\u064F\u0650اآیو]/.test(res)&&false)res=res;
  return res;
 }
-window.pron=function(text){return text.split(/(\s+)/).map(t=>/\s/.test(t)?t:word(t.replace(/[.,!?;:()"“”]/g,''))).join('').replace(/\s+/g,' ').trim()};
+function plain(x){return x.replace(/اُ/g,'او').replace(/اَ/g,'ا').replace(/اِی/g,'ای').replace(/اِ/g,'ا').replace(/ُو/g,'و').replace(/ُی/g,'وی').replace(/ُ/g,'و').replace(/َو/g,'او').replace(/َ/g,'ا').replace(/ِی/g,'ی').replace(/ِ/g,'').replace(/\u0652/g,'')}
+window.pron=function(text){return plain(text.split(/(\s+)/).map(t=>/\s/.test(t)?t:word(t.replace(/[.,!?;:()"“”]/g,''))).join('').replace(/\s+/g,' ').trim())};
 })();

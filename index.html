@@ -107,7 +107,7 @@ button.card:hover,a.card:hover{border-color:var(--blue)}
 .big2 button.sel-ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.big2 button.sel-bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .tilezone{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin-bottom:10px}
 .tilebank{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
-.tw{font:600 17px Archivo,Arial;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);min-height:44px}
+.tw{font:600 17px Archivo,Arial;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);min-height:44px}.tw:disabled{opacity:.3}
 .say{border:0;background:var(--soft);color:var(--blue);border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;vertical-align:middle;flex:none}
 .say svg{width:22px;height:22px}
 .say.lg{width:64px;height:64px}.say.lg svg{width:32px;height:32px}
@@ -208,7 +208,8 @@ ${wrong?`<a class="card" href="#drill-review"><div class="ic">!</div><h3>مرو�
 </div><p style="margin-top:20px"><a class="btn gh" href="#settings" style="text-decoration:none;display:inline-grid;place-items:center">تنظیمات صدا و پشتیبان</a></p><p class="note">پیشرفت شما فقط در همین مرورگر ذخیره می‌شود. تلفظ با صدای هلندیِ دستگاه شما پخش می‌شود؛ اگر صدایی نشنیدید، صدای هلندی را در تنظیمات گوشی نصب کنید.</p></div>`}
 /* ---------- lessons ---------- */
 function lessons(){app.innerHTML=`<div class="wrap sec"><h2>قواعد دستور زبان</h2><p class="note">هر درس را بخوانید، بعد «تمرین این درس» را بزنید. درس با ۸۰٪ درستی تمام‌شده حساب می‌شود.</p><div class="grid">${LESSONS.map((l,i)=>{const d=DB.les[i]||0;return`<a class="card" href="#lesson-${i}"><div class="ic">${i+1}</div><span class="meta">${d>=1?'✓ تمام‌شده':l.ex.length+' تمرین'}</span><h3>${esc(l.t)}</h3><p>${esc(l.s)}</p><div class="bar"><i style="width:${Math.round(d*100)}%"></i></div></a>`}).join('')}</div></div>`}
-function lessonView(i){const l=LESSONS[i];if(!l)return lessons();app.innerHTML=`<div class="wrap sec lesson"><button class="back" data-go="#lessons">→ همه درس‌ها</button><h2>${i+1}. ${esc(l.t)}</h2>${l.b}<div class="row" style="margin:20px 0"><a class="btn or" href="#drill-L${i}" style="text-decoration:none;display:inline-grid;place-items:center">تمرین این درس (${l.ex.length} سؤال)</a>${LESSONS[i+1]?`<a class="btn gh" href="#lesson-${i+1}" style="text-decoration:none;display:inline-grid;place-items:center">درس بعد ←</a>`:''}</div></div>`}
+function lessonView(i){const l=LESSONS[i];if(!l)return lessons();app.innerHTML=`<div class="wrap sec lesson"><button class="back" data-go="#lessons">→ همه درس‌ها</button><h2>${i+1}. ${esc(l.t)}</h2>${l.b}${exBlock(i)}<div class="row" style="margin:20px 0"><a class="btn or" href="#drill-L${i}" style="text-decoration:none;display:inline-grid;place-items:center">تمرین این درس (${l.ex.length} سؤال)</a>${LESSONS[i+1]?`<a class="btn gh" href="#lesson-${i+1}" style="text-decoration:none;display:inline-grid;place-items:center">درس بعد ←</a>`:''}</div></div>`}
+function exBlock(i){const ex=(window.LEX||[])[i];if(!ex)return'';return `<h3 style="margin-top:22px">مثال‌ها</h3><p class="note">قبل از تمرین، هر مثال را گوش بده و بلند تکرار کن.</p><div class="list">${ex.map(e=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(e[0])}</div><div class="fa">${esc(e[1])}</div><div class="prn">${esc(pron(e[0].replace(/→.*/,'')))}</div></div>${sayBtn(e[0].replace(/→/g,','))}</div>`).join('')}</div>`}
 /* ---------- practice menu ---------- */
 const MODES=[
 ['word','نوشتن کلمه','معنی فارسی را می‌بینی، کلمه هلندی را می‌نویسی','Aa'],
@@ -254,7 +255,7 @@ function byId(id){const t=id.split(':')[0],key=id.slice(id.indexOf(':')+1);let g
  if(t=='pr'){const e=PRON_EX[+key];return e&&{id,kind:'type',tag:'مرور · ضمایر',q:e[0],qnl:true,qs:'جای خالی: '+e[1],ans:splitAns(e[2]),show:e[0].replace('___',splitAns(e[2])[0]),say:e[0].replace('___',splitAns(e[2])[0])}}
  if(t=='v'){const v=V.verbs.find(x=>x.i==key);if(!v)return null;const pi=Math.floor(Math.random()*8);return{id,kind:'type',tag:'مرور · صرف فعل (حال)',q:`${PERS[pi][0]} + ${v.i}`,qnl:true,qs:`${v.f} — ${PERS[pi][1]}، زمان حال`,ans:presAlt(v,pi),show:PERS[pi][0]+' '+pres(v,pi),say:PERS[pi][0]+' '+pres(v,pi),rule:conjRule(v,pi,'pres')}}
  return null}
-function genLesson(i,k){const e=LESSONS[i].ex[k];return{id:'L'+i+':'+k,kind:'type',tag:'درس '+(i+1)+' · '+LESSONS[i].t,q:e[0],qs:'جواب را به هلندی بنویس',ans:splitAns(e[1]),show:splitAns(e[1])[0],say:splitAns(e[1])[0],qmix:true}}
+function genLesson(i,k){const e=LESSONS[i].ex[k];return{les:i,id:'L'+i+':'+k,kind:'type',tag:'درس '+(i+1)+' · '+LESSONS[i].t,q:e[0],qs:'جواب را به هلندی بنویس',ans:splitAns(e[1]),show:splitAns(e[1])[0],say:splitAns(e[1])[0],qmix:true}}
 /* ---------- 6-month plan ---------- */
 const DAY=864e5;function midnight(d){d=new Date(d);d.setHours(0,0,0,0);return d.getTime()}
 function curWeek(){if(!DB.plan)return-1;const k=Math.floor((midnight(Date.now())-DB.plan.start)/(7*DAY))+(DB.plan.off||0);return Math.max(0,Math.min(PLAN.length-1,k))}
@@ -294,6 +295,13 @@ function settings(){const vs=nlVoices();const r=DB.opt.rate||.9;app.innerHTML=`<
 <div class="set"><h3>پشتیبان پیشرفت</h3><p class="note">پیشرفت فقط روی همین دستگاه است. برای انتقال به گوشی دیگر، متن پشتیبان را کپی کن و آنجا در همین کادر بگذار و «بازگردانی» را بزن.</p>
 <textarea id="bk" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn gh" data-act="export">ساخت و کپی پشتیبان</button><button class="btn gh" data-act="import">بازگردانی</button></div><p class="note" id="bkmsg"></p></div>
 <div class="set"><h3>برنامه ۶ ماهه</h3>${DB.plan?`<p class="note">شروع: ${new Date(DB.plan.start).toLocaleDateString('fa-IR')}</p><button class="btn gh" data-act="resetplan">شروع دوباره برنامه از امروز</button>`:`<button class="btn or" data-act="startplan">شروع برنامه</button>`}</div></div>`}
+/* word bank: the sentence's words + a few look-alike words */
+let TOK=null;
+function bank(ans){if(!TOK){const set=new Set();S.items.forEach(x=>x[1].split(' ').forEach(w=>{w=w.replace(/[.,!?;:"]/g,'');if(w.length>1)set.add(w.toLowerCase())}));TOK=[...set]}
+ const words=ans.split(' ').map(w=>w.replace(/[.,!?;:"]/g,'')).filter(Boolean);const low=new Set(words.map(w=>w.toLowerCase()));const cand=[];
+ for(const w of words){const lw=w.toLowerCase();if(lw.length<2)continue;for(const t of TOK){if(low.has(t)||cand.includes(t))continue;const d=Math.abs(t.length-lw.length)<=2?lev(t,lw):9;if(d>=1&&d<=(lw.length>4?2:1))cand.push(t)}}
+ const extra=cand.sort(()=>Math.random()-.5).slice(0,Math.min(3,Math.max(2,Math.ceil(words.length/3))));
+ return [...words,...extra].sort(()=>Math.random()-.5)}
 let D=null;
 function startDrill(mode){let items=[];const N=mode=='mix'?15:10;
  if(mode=='today'){if(!DB.plan){location.hash='#plan';return}items=todayItems()}
@@ -304,13 +312,13 @@ function startDrill(mode){let items=[];const N=mode=='mix'?15:10;
  D={mode,items,i:0,ok:0,done:false,wrong:[]};renderQ()}
 function renderQ(){const it=D.items[D.i];D.done=false;D.pick=[];const pct=Math.round(D.i/D.items.length*100);
  let body='';
- if(it.kind=='type'||it.kind=='dict')body=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="nl" placeholder="اینجا بنویس…"><div class="keys">${['é','ë','ï',"'"].map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`;
+ if(it.kind=='type'||it.kind=='dict')body=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="nl" placeholder="اینجا بنویس…">${it.diff?`<div class="note" style="margin-top:10px">کلمه‌ها (با شنیدن، به ترتیب بزن؛ چند کلمه اضافه هم هست):</div><div class="tilebank" id="wb" style="margin-top:6px">${(it.bank=it.bank||bank(it.ans[0])).map(w=>`<button class="tw" data-ins="${esc(w)}" lang="nl">${esc(w)}</button>`).join('')}</div><div class="row" style="margin-top:6px"><button class="btn gh" data-undo="1" style="min-height:40px">پاک کردن کلمه آخر</button></div>`:`<div class="keys"><span class="note" style="align-self:center">حروف خاص:</span>${['é','ë','ï',"'"].map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`}`;
  if(it.kind=='choice')body=`<div class="big2">${it.opts.map(o=>`<button data-opt="${o}" lang="nl">${o}</button>`).join('')}</div>`;
  if(it.kind=='order')body=`<div class="tilezone" id="tz"></div><div class="tilebank" id="tb">${it.tiles.map((t,k)=>`<button class="tw" data-tile="${k}" lang="nl">${esc(t)}</button>`).join('')}</div>`;
  const qhtml=it.kind=='dict'?`<div class="row">${sayBtn(it.say,'lg')}<button class="btn gh" data-slow="${esc(it.say)}">آهسته‌تر</button></div>`:`<div class="q" ${it.qnl?'lang="nl"':it.qmix?'dir="auto"':''}>${esc(it.q)}</div>`;
  app.innerHTML=`<div class="wrap sec"><button class="back" data-go="${backOf(D.mode)}">→ خروج</button>
 <div class="pcard"><div class="ptop"><span>${esc(it.tag)}</span><span>${D.i+1} از ${D.items.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div>
-${qhtml}${it.audio?`<div class="row" style="margin:2px 0 8px">${sayBtn(it.audio)}<button class="btn gh" data-slow="${esc(it.audio)}" style="min-height:44px">آهسته</button><span class="note">بشنو، بعد بنویس</span></div>`:''}<div class="qs">${esc(it.qs)}</div>${body}<div id="fb"></div>
+${qhtml}${it.les!=null&&window.LEX&&LEX[it.les]?`<details class="tbox"><summary>یادآوری: ${esc(LESSONS[it.les].t)} (با مثال)</summary><div class="note">${esc(LESSONS[it.les].s)}</div><div class="list" style="margin-top:6px">${LEX[it.les].slice(0,4).map(e=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(e[0])}</div><div class="fa">${esc(e[1])}</div></div>${sayBtn(e[0].replace(/→/g,','))}</div>`).join('')}</div><a class="note" href="#lesson-${it.les}">خواندن کامل درس ←</a></details>`:''}${it.audio?`<div class="row" style="margin:2px 0 8px">${sayBtn(it.audio)}<button class="btn gh" data-slow="${esc(it.audio)}" style="min-height:44px">آهسته</button><span class="note">بشنو، بعد بنویس</span></div>`:''}<div class="qs">${esc(it.qs)}</div>${body}<div id="fb"></div>
 <div class="row" style="margin-top:14px" id="acts">${it.kind!='choice'?`<button class="btn" id="chk">بررسی</button>`:''}${it.kind=='type'||it.kind=='dict'?`<button class="btn gh" id="hint">راهنما</button>`:''}<button class="btn gh" id="skip">نمی‌دانم</button></div></div></div>`;
  const a=$('#ans');if(a)a.focus({preventScroll:true});if(it.kind=='dict')setTimeout(()=>say(it.say),250)}
 function finish(res,user){const it=D.items[D.i];D.done=true;const ok=res=='ok';if(ok)D.ok++;else D.wrong.push(it);mark(it.id,ok);
@@ -361,12 +369,21 @@ const nrm=s=>norm(s).replace(/\b\d+\b/g,d=>NUMW[d]||d).replace(/één/g,'een').r
 function sim(h,t){const a=nrm(h).split(' '),b=nrm(t).split(' ');const L=[];for(let i=0;i<=a.length;i++){L[i]=[];for(let j=0;j<=b.length;j++)L[i][j]=i&&j?(a[i-1]==b[j-1]?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1])):0}return L[a.length][b.length]/Math.max(b.length,1)}
 function patOk(h,pats){const x=nrm(h);return pats.some(p=>new RegExp('^'+nrm(p.replace(/\*/g,' qqq ')).split('qqq').map(s=>s.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*')+'$').test(x))}
 let rec=null;
-function listen(btn,cb){if(!SRC)return cb(null,'nosr');try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
- try{rec=new SRC();rec.lang='nl-NL';rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;let got=false;
- btn.classList.add('rec');rec.onresult=e=>{got=true;const a=[];for(const r of e.results[0])a.push(r.transcript);cb(a)};
- rec.onerror=e=>{got=true;cb(null,e.error)};rec.onend=()=>{btn.classList.remove('rec');if(!got)cb(null,'no-speech')};rec.start()}catch(e){btn.classList.remove('rec');cb(null,'fail')}}
-function micErr(err){const m={nosr:'این مرورگر تشخیص گفتار ندارد. اپ را در Safari باز کن، یا جوابت را در کادر پایین بنویس.','not-allowed':'اجازه میکروفن داده نشده. در Settings ← Safari ← Microphone اجازه بده (و Siri و دیکته در گوشی روشن باشد).','service-not-allowed':'تشخیص گفتار در دسترس نیست. در Settings ← General ← Keyboard گزینه Enable Dictation را روشن کن.','no-speech':'صدایی شنیده نشد. نزدیک‌تر به گوشی و بلندتر بگو.','audio-capture':'میکروفن پیدا نشد.','network':'برای تشخیص گفتار اینترنت لازم است.'};$('#sres').innerHTML=`<div class="fb bad">${m[err]||'تشخیص گفتار کار نکرد. دوباره امتحان کن یا بنویس.'}</div>`}
-function typeBox(){return `<details class="tbox"><summary>میکروفن کار نمی‌کند؟ جواب را بنویس</summary><div class="row" style="margin-top:8px"><input class="ans" id="sty" lang="nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn gh" data-mic="type">بررسی</button></div></details>`}
+function listen(btn,cb){if(!SRC)return cb(null,'nosr');
+ if(rec&&btn.classList.contains('rec')){try{rec.stop()}catch(e){}return}
+ try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+ try{rec=new SRC();rec.lang='nl-NL';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=true;
+ let alts=[],done=false,err=null,silence=null;const hint=$('#sres');
+ const fin=()=>{if(done)return;done=true;clearTimeout(silence);btn.classList.remove('rec');if(alts.length)cb(alts);else cb(null,err||'no-speech')};
+ btn.classList.add('rec');if(hint)hint.innerHTML='<div class="fb ok"><b>گوش می‌دهم… حالا بگو.</b> وقتی تمام شد دوباره دکمه را بزن.</div>';
+ rec.onresult=e=>{alts=[];const res=e.results;let all='';for(let i=0;i<res.length;i++)all+=(i?' ':'')+res[i][0].transcript;alts.push(all.trim());const last=res[res.length-1];for(let j=1;j<last.length;j++)alts.push(last[j].transcript);
+  clearTimeout(silence);silence=setTimeout(()=>{try{rec.stop()}catch(x){}},1800)};
+ rec.onerror=e=>{err=e.error;if(err!='no-speech'||!alts.length)fin()};rec.onend=fin;rec.start();
+ setTimeout(()=>{try{rec.stop()}catch(x){}},12000)}catch(e){btn.classList.remove('rec');cb(null,'fail')}}
+let micPrimed=false;
+function primeMic(){try{if(micPrimed||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{micPrimed=true;st.getTracks().forEach(t=>t.stop())}).catch(()=>{})}catch(e){}}
+function micErr(err){if(err=='audio-capture'||err=='not-allowed')primeMic();const tb=document.querySelector('.tbox:last-of-type');const m={nosr:'این مرورگر تشخیص گفتار ندارد. اپ را در Safari باز کن، یا جوابت را در کادر پایین بنویس.','not-allowed':'اجازه میکروفن داده نشده. در Settings ← Safari ← Microphone اجازه بده (و Siri و دیکته در گوشی روشن باشد).','service-not-allowed':'تشخیص گفتار در دسترس نیست. در Settings ← General ← Keyboard گزینه Enable Dictation را روشن کن.','no-speech':'صدایی شنیده نشد. دکمه را بزن، صبر کن تا بنویسد «گوش می‌دهم»، بعد واضح بگو و دوباره دکمه را بزن.','audio-capture':'آیفون به این اپ اجازه میکروفن نداد. یک بار دیگر دکمه میکروفن را بزن؛ اگر باز هم نشد، از راه کیبورد پایین استفاده کن.','network':'برای تشخیص گفتار اینترنت لازم است.'};$('#sres').innerHTML=`<div class="fb bad">${m[err]||'تشخیص گفتار کار نکرد. دوباره امتحان کن یا بنویس.'}<div class="rule">راه جایگزین: در کادر پایین بزن و روی <b>میکروفن کیبورد آیفون</b> بزن و هلندی بگو (کیبورد هلندی باید اضافه شده باشد).</div></div>`;const bx=document.querySelectorAll('.tbox');if(bx.length)bx[bx.length-1].open=true}
+function typeBox(){return `<details class="tbox"><summary>میکروفن کار نمی‌کند؟ بنویس یا با میکروفن کیبورد بگو</summary><div class="row" style="margin-top:8px"><input class="ans" id="sty" lang="nl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn gh" data-mic="type">بررسی</button></div></details>`}
 function speakView(){app.innerHTML=`<div class="wrap sec"><h2>صحبت کردن</h2><p>میکروفن را بزن و به هلندی بگو. اپ آنچه را شنیده می‌نویسد و با جواب درست مقایسه می‌کند.</p>
 ${SRC?'':'<p class="tip">این مرورگر تشخیص گفتار ندارد. در آیفون اپ را در <b>Safari</b> باز کن و در Settings ← General ← Keyboard، <b>Enable Dictation</b> روشن باشد. تا آن موقع می‌توانی جواب‌ها را بنویسی.</p>'}
 <p class="note">اپ فقط کلماتی را که شنیده مقایسه می‌کند، نه لهجه‌ات را. برای تلفظ دقیق، اول گوش بده و همان‌طور تکرار کن.</p>
@@ -399,7 +416,7 @@ let wtab='sets',wq='',wcat=-1,wlim=80;
 function words(sub){if(location.hash=='#words-pron')wtab='pron';app.innerHTML=`<div class="wrap sec"><h2>کلمات</h2><p class="note">هر بسته ۱۰ کلمه دارد: ۱. گوش بده ۲. تلفظ را ببین ۳. معنی را ببین ۴. در آخر بنویس.</p><div class="row" id="wtabs">${[['sets','یادگیری (بسته‌ها)'],['nouns','اسم‌ها (de/het)'],['verbs','فعل‌ها'],['words','کلمات دیگر'],['pron','ضمایر']].map(t=>`<button class="chip ${wtab==t[0]?'on':''}" data-wtab="${t[0]}">${t[1]}</button>`).join('')}</div><div id="wbody"></div></div>`;renderW()}
 function renderW(){const b=$('#wbody');if(!b)return;
  if(wtab=='sets'){b.innerHTML=setGroups(WS,'w',s=>s.g);return}
- if(wtab=='pron'){b.innerHTML=PRONOUNS.map(g=>`<h3 style="margin-top:18px">${g.h}</h3><table class="pt"><tr><th>فارسی</th><th>هلندی</th><th>بی‌تأکید</th><th></th></tr>${g.r.map(r=>`<tr><td>${esc(r[0])}</td><td><b lang="nl">${esc(r[1])}</b></td><td lang="nl">${esc(r[2])}</td><td>${sayBtn(r[1].replace(/ \/ .*/,''))}</td></tr>`).join('')}</table>`).join('')+`<a class="btn or" href="#drill-pron" style="text-decoration:none;display:inline-grid;place-items:center">تمرین ضمایر</a>`;return}
+ if(wtab=='pron'){b.innerHTML=PRONOUNS.map((g,gi)=>`<h3 style="margin-top:18px">${g.h}</h3><table class="pt"><tr><th>فارسی</th><th>هلندی</th><th>بی‌تأکید</th><th></th></tr>${g.r.map(r=>`<tr><td>${esc(r[0])}</td><td><b lang="nl">${esc(r[1])}</b></td><td lang="nl">${esc(r[2])}</td><td>${sayBtn(r[1].replace(/ \/ .*/,''))}</td></tr>`).join('')}</table>${((window.PRON_SAMPLES||[])[gi]||[]).length?`<div class="note">مثال:</div><div class="list" style="margin-bottom:14px">${PRON_SAMPLES[gi].map(e=>`<div class="li"><div class="tx"><div class="nl" lang="nl">${esc(e[0])}</div><div class="fa">${esc(e[1])}</div><div class="prn">${esc(pron(e[0]))}</div></div>${sayBtn(e[0])}</div>`).join('')}</div>`:''}`).join('')+`<a class="btn or" href="#drill-pron" style="text-decoration:none;display:inline-grid;place-items:center">تمرین ضمایر</a>`;return}
  const cats=wtab=='nouns'?V.nouns.cats:wtab=='words'?V.words.cats:null;
  let html=`<input class="search" id="wq" placeholder="جستجو به فارسی یا هلندی…" value="${esc(wq)}">`;
  if(cats)html+=`<div class="row" style="margin-bottom:8px"><button class="chip ${wcat<0?'on':''}" data-wcat="-1">همه</button>${cats.map((c,i)=>`<button class="chip ${wcat==i?'on':''}" data-wcat="${i}">${esc(c)}</button>`).join('')}</div>`;
@@ -426,6 +443,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.id=='chk')return doCheck();if(t.id=='next')return next();
  if(t.id=='skip'){const it=D.items[D.i];return finish('skip',it.kind=='order'?'':($('#ans')||{}).value||'')}
  if(t.id=='hint'){const it=D.items[D.i],a=$('#ans'),ans=it.ans[0];const cur=a.value;let k=0;while(k<cur.length&&k<ans.length&&cur[k].toLowerCase()==ans[k].toLowerCase())k++;a.value=ans.slice(0,Math.min(ans.length,k+(k<2?2:1)));a.focus();return}
+ if(t.dataset.ins!==undefined&&!D.done){const a=$('#ans');a.value=(a.value.trim()?a.value.trim()+' ':'')+t.dataset.ins;t.disabled=true;return}
+ if(t.dataset.undo&&!D.done){const a=$('#ans'),ws=a.value.trim().split(/\s+/);const last=ws.pop();a.value=ws.join(' ');const b=[...document.querySelectorAll('[data-ins]')].find(x=>x.disabled&&x.dataset.ins==last);if(b)b.disabled=false;return}
  if(t.dataset.k){const a=$('#ans');const p=a.selectionStart??a.value.length;a.value=a.value.slice(0,p)+t.dataset.k+a.value.slice(a.selectionEnd??p);a.focus();a.setSelectionRange(p+1,p+1);return}
  if(t.dataset.opt&&!D.done){const it=D.items[D.i];const ok=t.dataset.opt==it.ans[0];t.classList.add(ok?'sel-ok':'sel-bad');if(!ok)document.querySelector(`[data-opt="${it.ans[0]}"]`).classList.add('sel-ok');return finish(ok?'ok':'bad',t.dataset.opt)}
  if(t.dataset.tile!==undefined&&!D.done){const k=+t.dataset.tile;if(t.parentNode.id=='tb'){D.pick.push(k);$('#tz').appendChild(t)}else{D.pick.splice(D.pick.indexOf(k),1);$('#tb').appendChild(t)}return}
@@ -440,7 +459,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.dataset.st){ST.k=Math.max(0,Math.min(ST.set.items.length-1,ST.k+(+t.dataset.st)));return renderStudy(true)}
  if(t.dataset.rp){RP.k=Math.max(0,Math.min(RP.items.length-1,RP.k+(+t.dataset.rp)));return renderRep(true)}
  if(t.dataset.tk){if(t.dataset.tk=='again')TK={i:TK.i,k:0,ok:0,hit:false};else TK.k++;return renderTalk(true)}
- if(t.dataset.mic){const judge=location.hash.startsWith('#rep')?judgeRep:judgeTalk;if(t.dataset.mic=='type'){const v=($('#sty')||{}).value||'';if(v.trim())judge([v]);return}listen(t,(alts,err)=>{if(!alts||!alts.length)return micErr(err);judge(alts)});return}
+ if(t.dataset.mic){const judge=location.hash.startsWith('#rep')?judgeRep:judgeTalk;if(t.dataset.mic=='type'){const v=($('#sty')||{}).value||'';if(v.trim())judge([v]);return}primeMic();listen(t,(alts,err)=>{if(!alts||!alts.length)return micErr(err);judge(alts)});return}
  if(t.id=='smore'){slim+=100;return renderS()}
  if(t.dataset.setcat!==undefined){filt.cat=+t.dataset.setcat}
  if(t.dataset.wk){DB.plan.off=(DB.plan.off||0)+(+t.dataset.wk);save();return planView()}
