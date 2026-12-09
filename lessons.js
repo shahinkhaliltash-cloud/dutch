@@ -7,13 +7,13 @@ b:`<p>هلندی تقریباً همان‌طور که نوشته می‌شود 
 <tr><td><b lang=nl>ij / ei</b></td><td>بین «اِی» و «اَی»</td><td><b lang=nl>mijn, klein</b></td></tr>
 <tr><td><b lang=nl>ui</b></td><td>صدایی بین «اَو» و «اُی»</td><td><b lang=nl>huis, uit</b></td></tr>
 <tr><td><b lang=nl>oe</b></td><td>«او» کشیده</td><td><b lang=nl>goed, boek</b></td></tr>
-<tr><td><b lang=nl>eu</b></td><td>مثل ö آلمانی</td><td><b lang=nl>neus, deur</b></td></tr>
+<tr><td><b lang=nl>eu</b></td><td>«اُ» با لب‌های گرد؛ بین «اُ» و «اِ»</td><td><b lang=nl>neus, deur</b></td></tr>
 <tr><td><b lang=nl>aa / a</b></td><td>«آ» بلند / «اَ» کوتاه</td><td><b lang=nl>maan, man</b></td></tr>
 <tr><td><b lang=nl>ee / e</b></td><td>«اِی» بلند / «اِ» کوتاه</td><td><b lang=nl>been, bed</b></td></tr>
 <tr><td><b lang=nl>oo / o</b></td><td>«اُو» بلند / «اُ» کوتاه</td><td><b lang=nl>boom, bot</b></td></tr>
-<tr><td><b lang=nl>uu / u</b></td><td>«ü» (لب‌ها گرد، صدای ای)</td><td><b lang=nl>muur, bus</b></td></tr>
-<tr><td><b lang=nl>w</b></td><td>بین «و» و «v» انگلیسی</td><td><b lang=nl>water</b></td></tr>
-<tr><td><b lang=nl>v</b></td><td>نزدیک «ف» نرم</td><td><b lang=nl>vader</b></td></tr>
+<tr><td><b lang=nl>uu / u</b></td><td>«ای» با لب‌های گرد / «اُ» کوتاه</td><td><b lang=nl>muur, bus</b></td></tr>
+<tr><td><b lang=nl>w</b></td><td>«و» نرم (لب پایین آرام به دندان)</td><td><b lang=nl>water</b></td></tr>
+<tr><td><b lang=nl>v</b></td><td>بین «و» و «ف»</td><td><b lang=nl>vader</b></td></tr>
 <tr><td><b lang=nl>sch</b></td><td>«س» + «خ»</td><td><b lang=nl>school</b></td></tr>
 <tr><td><b lang=nl>-tje / -je</b></td><td>«چه» / «یه»</td><td><b lang=nl>kaartje, huisje</b></td></tr></table>
 <p class=tip><b>قاعده املایی مهم:</b> صدای بلند در هجای باز با یک حرف نوشته می‌شود: <b lang=nl>maan → manen</b>، <b lang=nl>boom → bomen</b>. صدای کوتاه با دو حرف بی‌صدا حفظ می‌شود: <b lang=nl>bus → bussen</b>.</p>`,
