@@ -1,7 +1,7 @@
 /* Offline support. When you change any file, raise VERSION so phones fetch the new files. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'nlfa-' + VERSION;
-const FILES = ['./', './index.html', './lessons.js', './plan.js', './pron.js', './talk.js', 'vocab.json', 'sentences.json',
+const FILES = ['./', './index.html', './lessons.js', './plan.js', './pron.js', './talk.js', './exam.js', 'vocab.json', 'sentences.json',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
