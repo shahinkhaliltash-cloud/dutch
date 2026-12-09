@@ -1,5 +1,5 @@
 /* Offline support. When you change any file, raise VERSION so phones fetch the new files. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'nlfa-' + VERSION;
 const FILES = ['./', './index.html', './lessons.js', './plan.js', './pron.js', './talk.js', 'vocab.json', 'sentences.json',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];

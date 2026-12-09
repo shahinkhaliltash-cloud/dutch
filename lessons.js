@@ -39,19 +39,21 @@ b:`<p>هلندی دو حرف تعریف معرفه دارد: <b lang=nl>de</b> �
 ex:[['حرف تعریف huisje؟','het'],['حرف تعریف vergadering؟','de'],['حرف تعریف kinderen (جمع)؟','de'],['حرف تعریف Nederlands (زبان)؟','het'],['حرف تعریف informatie؟','de'],['حرف تعریف museum؟','het'],['«یک خانه» را بنویس','een huis'],['«خانه‌ها» را با حرف تعریف بنویس','de huizen']]},
 
 {t:'ضمایر فاعلی', s:'ik, jij, hij, zij ...',
-b:`<p>ضمیر فاعلی کسی است که کار را انجام می‌دهد. بسیاری از ضمایر یک شکل «تأکیدی» و یک شکل «بی‌تأکید» دارند؛ در گفتار معمولاً شکل بی‌تأکید استفاده می‌شود.</p>
-<table><tr><th>فارسی</th><th>تأکیدی</th><th>بی‌تأکید</th></tr>
-<tr><td>من</td><td><b lang=nl>ik</b></td><td>('k)</td></tr>
-<tr><td>تو</td><td><b lang=nl>jij</b></td><td><b lang=nl>je</b></td></tr>
-<tr><td>شما (رسمی)</td><td><b lang=nl>u</b></td><td><b lang=nl>u</b></td></tr>
-<tr><td>او (مرد)</td><td><b lang=nl>hij</b></td><td>('ie)</td></tr>
-<tr><td>او (زن)</td><td><b lang=nl>zij</b></td><td><b lang=nl>ze</b></td></tr>
-<tr><td>آن (شیء het)</td><td><b lang=nl>het</b></td><td>('t)</td></tr>
-<tr><td>ما</td><td><b lang=nl>wij</b></td><td><b lang=nl>we</b></td></tr>
-<tr><td>شما (جمع)</td><td><b lang=nl>jullie</b></td><td>-</td></tr>
-<tr><td>آن‌ها</td><td><b lang=nl>zij</b></td><td><b lang=nl>ze</b></td></tr></table>
-<p class=tip>برای اشیاء: اسم‌های <b lang=nl>de</b> با <b lang=nl>hij</b> و اسم‌های <b lang=nl>het</b> با <b lang=nl>het</b> جایگزین می‌شوند: <b lang=nl>De tafel? Hij is groot.</b> / <b lang=nl>Het huis? Het is oud.</b></p>`,
-ex:[['«ما» (تأکیدی)','wij'],['«ما» (بی‌تأکید)','we'],['«او» (زن، تأکیدی)','zij'],['«شما» رسمی','u'],['«شما» جمع','jullie'],['ضمیر برای de tafel (میز)','hij'],['ضمیر برای het boek (کتاب)','het'],['___ ben moe. (من)','ik']]},
+b:`<p>ضمیر فاعلی می‌گوید <b>چه کسی</b> کار را انجام می‌دهد. هر ضمیر شکل خودش از فعل را می‌گیرد (ik <b>ben</b>، jij <b>bent</b>، hij <b>is</b>).</p>
+<table><tr><th>کِی؟</th><th>هلندی</th><th>مثال</th></tr>
+<tr><td>یک نفر: خودم (من)</td><td><b lang=nl>ik</b></td><td><b lang=nl>Ik ben Sara.</b><br>من سارا هستم.</td></tr>
+<tr><td>یک نفر: کسی که با او حرف می‌زنم، خودمانی (تو)</td><td><b lang=nl>jij / je</b></td><td><b lang=nl>Jij bent aardig.</b><br>تو مهربانی.</td></tr>
+<tr><td>یک نفر: رسمی و مؤدبانه (شما)</td><td><b lang=nl>u</b></td><td><b lang=nl>Hoe heet u?</b><br>اسم شما چیست؟</td></tr>
+<tr><td>یک مرد (او)</td><td><b lang=nl>hij</b></td><td><b lang=nl>Hij werkt veel.</b><br>او زیاد کار می‌کند.</td></tr>
+<tr><td>یک زن (او)</td><td><b lang=nl>zij / ze</b></td><td><b lang=nl>Zij is lerares.</b><br>او معلم است.</td></tr>
+<tr><td>یک چیز با het (آن)</td><td><b lang=nl>het</b></td><td><b lang=nl>Het is koud.</b><br>سرد است.</td></tr>
+<tr><td>چند نفر، با خودم (ما)</td><td><b lang=nl>wij / we</b></td><td><b lang=nl>Wij wonen hier.</b><br>ما اینجا زندگی می‌کنیم.</td></tr>
+<tr><td>چند نفر که با آن‌ها حرف می‌زنم (شما)</td><td><b lang=nl>jullie</b></td><td><b lang=nl>Jullie zijn welkom.</b><br>شما خوش آمدید.</td></tr>
+<tr><td>چند نفر یا چند چیز (آن‌ها)</td><td><b lang=nl>zij / ze</b></td><td><b lang=nl>Zij komen morgen.</b><br>آن‌ها فردا می‌آیند.</td></tr></table>
+<p><b>تأکیدی یا کوتاه؟</b> jij، zij و wij شکل کوتاه هم دارند: je، ze و we. در حرف زدن معمولی بیشتر شکل کوتاه را می‌گویند: <b lang=nl>Waar woon je?</b></p>
+<p class=tip><b>zij دو معنی دارد:</b> «او (زن)» و «آن‌ها». از فعل معلوم می‌شود: <b lang=nl>Zij werkt</b> (او کار می‌کند) / <b lang=nl>Zij werken</b> (آن‌ها کار می‌کنند).</p>
+<p class=tip>برای اشیاء: اسم‌های <b lang=nl>de</b> با <b lang=nl>hij</b> و اسم‌های <b lang=nl>het</b> با <b lang=nl>het</b> جایگزین می‌شوند: <b lang=nl>De tafel is groot. Hij is nieuw.</b> (میز بزرگ است. آن نو است.)</p>`,
+ex:[['«ما» (تأکیدی)','wij'],['«ما» (کوتاه)','we'],['«او» (زن، تأکیدی)','zij'],['«شما» رسمی، یک نفر','u'],['«شما» چند نفر','jullie'],['ضمیر برای de tafel (میز)','hij'],['ضمیر برای het boek (کتاب)','het'],['___ ben moe. (من)','ik']]},
 
 {t:'ضمایر مفعولی', s:'mij, jou, hem, haar ...',
 b:`<p>ضمیر مفعولی بعد از فعل یا بعد از حرف اضافه می‌آید: <b lang=nl>Ik zie hem.</b> (او را می‌بینم) / <b lang=nl>Dit is voor jou.</b> (این برای توست)</p>
@@ -291,12 +293,54 @@ window.PRON_EX = [
 ];
 
 window.PRONOUNS = [
-{h:'ضمایر فاعلی', r:[['من','ik',''],['تو','jij','je'],['شما (رسمی)','u',''],['او (مرد)','hij',''],['او (زن)','zij','ze'],['آن (شیء)','het',''],['ما','wij','we'],['شما (جمع)','jullie',''],['آن‌ها','zij','ze']]},
-{h:'ضمایر مفعولی', r:[['مرا','mij','me'],['تو را','jou','je'],['شما را (رسمی)','u',''],['او را (مرد)','hem',''],['او را (زن)','haar',''],['ما را','ons',''],['شما را (جمع)','jullie',''],['آن‌ها را','hen / hun','ze']]},
-{h:'ضمایر ملکی', r:[['ـَم','mijn','m\'n'],['ـَت','jouw','je'],['مال شما (رسمی)','uw',''],['ـَش (مرد)','zijn','z\'n'],['ـَش (زن)','haar','d\'r'],['ـِمان','ons / onze',''],['ـِتان (جمع)','jullie','je'],['ـِشان','hun','']]},
-{h:'ضمایر انعکاسی', r:[['ik','me',''],['jij','je',''],['u','zich / u',''],['hij / zij','zich',''],['wij','ons',''],['jullie','je',''],['zij (جمع)','zich','']]},
-{h:'ضمایر اشاره', r:[['این (de / جمع)','deze',''],['آن (de / جمع)','die',''],['این (het)','dit',''],['آن (het)','dat','']]},
-{h:'ضمایر مستقل ملکی', r:[['مال من','de/het mijne',''],['مال تو','de/het jouwe',''],['مال او (مرد)','de/het zijne',''],['مال او (زن)','de/het hare',''],['مال ما','de/het onze',''],['مال آن‌ها','de/het hunne','']]}
+{h:'ضمایر فاعلی (چه کسی کار را انجام می‌دهد)', d:'مفرد = یک نفر، جمع = چند نفر. «اول شخص» = خودم، «دوم شخص» = کسی که با او حرف می‌زنم، «سوم شخص» = کسی که درباره‌اش حرف می‌زنم.', r:[
+ ['من (یک نفر، خودم)','ik','','Ik ben Sara.','من سارا هستم.'],
+ ['تو (یک نفر، خودمانی)','jij','je','Jij bent mijn vriend.','تو دوست من هستی.'],
+ ['شما (یک نفر، رسمی و مؤدبانه)','u','','Bent u meneer De Vries?','شما آقای دِ فریس هستید؟'],
+ ['او (یک مرد)','hij','','Hij werkt in Utrecht.','او در اوترخت کار می‌کند.'],
+ ['او (یک زن)','zij','ze','Zij is lerares.','او معلم است.'],
+ ['آن (یک چیز het)','het','','Het boek is nieuw. Het is leuk.','کتاب نو است. جالب است.'],
+ ['ما (چند نفر، با خودم)','wij','we','Wij wonen in Leiden.','ما در لیدن زندگی می‌کنیم.'],
+ ['شما (چند نفر)','jullie','','Jullie spreken goed Nederlands.','شما خوب هلندی صحبت می‌کنید.'],
+ ['آن‌ها (چند نفر یا چند چیز)','zij','ze','Zij komen morgen.','آن‌ها فردا می‌آیند.']]},
+{h:'ضمایر مفعولی (کار روی چه کسی انجام می‌شود)', d:'بعد از فعل یا بعد از حرف اضافه (voor, met, aan …) می‌آیند.', r:[
+ ['مرا / به من','mij','me','Hij helpt mij.','او به من کمک می‌کند.'],
+ ['تو را / به تو','jou','je','Ik zie jou morgen.','فردا تو را می‌بینم.'],
+ ['شما را (رسمی)','u','','Ik bel u morgen.','فردا به شما زنگ می‌زنم.'],
+ ['او را (مرد)','hem','','Ik ken hem.','او را می‌شناسم.'],
+ ['او را (زن)','haar','','Ik bel haar.','به او زنگ می‌زنم.'],
+ ['ما را / به ما','ons','','Zij bezoekt ons.','او به دیدن ما می‌آید.'],
+ ['شما را (چند نفر)','jullie','','Ik help jullie.','به شما کمک می‌کنم.'],
+ ['آن‌ها را','hen / hun','ze','Ik zie ze niet.','آن‌ها را نمی‌بینم.']]},
+{h:'ضمایر ملکی (مال چه کسی است)', d:'قبل از اسم می‌آیند: mijn huis = خانه‌ام.', r:[
+ ['ـَم (مال من)','mijn',"m'n",'Dit is mijn huis.','این خانه‌ام است.'],
+ ['ـَت (مال تو)','jouw','je','Is dit jouw tas?','این کیف توست؟'],
+ ['مال شما (رسمی)','uw','','Wat is uw naam?','اسم شما چیست؟'],
+ ['ـَش (مال یک مرد)','zijn',"z'n",'Zijn vader is arts.','پدرش دکتر است.'],
+ ['ـَش (مال یک زن)','haar',"d'r",'Haar auto is rood.','ماشینش قرمز است.'],
+ ['ـِمان (مال ما)','ons / onze','','Ons huis · onze stad','خانه‌مان (het) · شهرمان (de)'],
+ ['ـِتان (مال شما، چند نفر)','jullie','je','Waar is jullie auto?','ماشینتان کجاست؟'],
+ ['ـِشان (مال آن‌ها)','hun','','Hun kinderen spelen.','بچه‌هایشان بازی می‌کنند.']]},
+{h:'ضمایر انعکاسی (خودم، خودت…)', d:'با فعل‌هایی مثل zich voelen (احساس کردن)، zich haasten (عجله کردن).', r:[
+ ['ik → خودم','me','','Ik voel me goed.','حالم خوب است.'],
+ ['jij → خودت','je','','Jij haast je.','تو عجله می‌کنی.'],
+ ['u → خودتان','zich / u','','U vergist zich.','شما اشتباه می‌کنید.'],
+ ['hij / zij → خودش','zich','','Hij wast zich.','او خودش را می‌شوید.'],
+ ['wij → خودمان','ons','','Wij vervelen ons.','حوصله‌مان سر رفته.'],
+ ['jullie → خودتان','je','','Jullie vergissen je.','شما اشتباه می‌کنید.'],
+ ['zij (جمع) → خودشان','zich','','Ze ontspannen zich.','آن‌ها استراحت می‌کنند.']]},
+{h:'ضمایر اشاره (این، آن)', d:'deze/die برای اسم‌های de و جمع؛ dit/dat برای اسم‌های het.', r:[
+ ['این (de یا جمع)','deze','','Deze tas is nieuw.','این کیف نو است.'],
+ ['آن (de یا جمع)','die','','Die man is aardig.','آن مرد مهربان است.'],
+ ['این (het)','dit','','Dit huis is groot.','این خانه بزرگ است.'],
+ ['آن (het)','dat','','Dat boek is leuk.','آن کتاب جالب است.']]},
+{h:'ضمایر ملکی مستقل (مال من، مال تو…)', d:'به جای اسم می‌آیند: Die tas is de mijne = آن کیف مال من است.', r:[
+ ['مال من','de/het mijne','','Die tas is de mijne.','آن کیف مال من است.'],
+ ['مال تو','de/het jouwe','','Is dit de jouwe?','این مال توست؟'],
+ ['مال او (مرد)','de/het zijne','','',''],
+ ['مال او (زن)','de/het hare','','',''],
+ ['مال ما','de/het onze','','Het huis is het onze.','خانه مال ماست.'],
+ ['مال آن‌ها','de/het hunne','','','']]}
 ];
 
 /* Example sentences shown with each lesson (before its exercises) and as a reminder inside drills */
@@ -325,7 +369,7 @@ window.LEX = [
 [['het huis → het huisje','خانه ← خانه کوچک'],['de kop → het kopje','فنجان ← فنجان کوچک'],['de tafel → het tafeltje','میز ← میز کوچک'],['de boom → het boompje','درخت ← درخت کوچک'],['Een kopje koffie, alstublieft.','یک فنجان قهوه، لطفاً.']],
 [['eenentwintig','بیست و یک (۲۱)'],['vijfendertig','سی و پنج (۳۵)'],['Het is drie uur.','ساعت سه است.'],['Het is half vier.','ساعت سه و نیم است. (نیم ساعت مانده به چهار)'],['Het is kwart over twee.','ساعت دو و ربع است.'],['Het is kwart voor acht.','یک ربع به هشت است.']]
 ];
-window.PRON_SAMPLES = [
+window.PRON_SAMPLES_UNUSED = [
 [['Ik woon in Leiden.','من در لیدن زندگی می‌کنم.'],['Jij bent mijn vriend.','تو دوست من هستی.'],['Zij werkt hier.','او (زن) اینجا کار می‌کند.'],['Wij leren Nederlands.','ما هلندی یاد می‌گیریم.']],
 [['Ik zie hem.','او را (مرد) می‌بینم.'],['Help mij!','به من کمک کن!'],['Ik bel haar.','به او (زن) زنگ می‌زنم.'],['Dit is voor jullie.','این برای شماست.']],
 [['Dit is mijn tas.','این کیف من است.'],['Waar is jouw jas?','کتت کجاست؟'],['Zijn auto is rood.','ماشینش (مرد) قرمز است.'],['Onze kinderen spelen.','بچه‌هایمان بازی می‌کنند.']],
